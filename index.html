@@ -154,6 +154,7 @@ ym(116381973, "init", {ssr:true, webvisor:true, clickmap:true, accurateTrackBoun
     <div class="chips" id="chips"></div>
   </div>
   <div class="adv"><button id="advBtn"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm4 6h10v2H7zm3 6h4v2h-4z"/></svg>Расширенный поиск <span id="advN"></span></button><span id="found"></span><button class="link" id="reset" hidden>Сбросить</button></div>
+  <div id="cmpAll" hidden></div>
   <div id="bands"></div>
 </main>
 </div>
@@ -168,6 +169,11 @@ body.cm .top .hb{display:inline-flex;align-items:center}
 .shr button.on{background:var(--navy);color:#fff}
 .shr svg{width:16px;height:16px;fill:currentColor}
 .cpy{display:none;font-size:13px;color:var(--mut);margin:-6px 0 12px}.cpy.show{display:block}.cpy input{width:100%;max-width:520px;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.tile .tck{position:absolute;inset:auto 8px 48px auto;line-height:1.2;background:#fff;color:var(--navy);font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;z-index:2}
+.tile .tck:hover{background:#eef2f8}.tile .tck.on{background:#1f8a4c;color:#fff}
+#cmpAll{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef3fb;border:1px solid #d5e0f0;border-radius:14px;padding:10px 12px 10px 16px;margin:0 0 14px;font-size:14px}#cmpAll[hidden]{display:none}
+#cmpAll button{border:0;border-radius:999px;background:var(--navy);color:#fff;padding:10px 18px;font:700 14px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:720px){#cmpAll{padding:10px 12px}#cmpAll button{width:100%}}
 .tile .cmpk{position:absolute;left:8px;bottom:44px;background:#fff;color:var(--navy);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
 #cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9;background:var(--navy);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(11,31,58,.35);font-size:14px;max-width:calc(100vw - 24px)}
 #cbar[hidden]{display:none}#cbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -287,7 +293,7 @@ const nSel=()=>G.reduce((a,g)=>a+sel[g[0]].size,0)+(com!=='with'?1:0);
 const badge=m=>m.com?(m.fuel.includes('d')?'ДИЗЕЛЬ':m.fuel.includes('g')?'ГАЗ / БЕНЗИН':'БЕНЗИН'):m.hy?'ГИБРИД':m.fuel.includes('d')?'БЕНЗИН / ДИЗЕЛЬ':'ДВС';
 const altKeys=m=>m.alt&&m.alt.part&&sel.drv.has('part')?Object.keys(m.alt).filter(k=>sel.drv.has(k)):[];
 const tiles=m=>{const K=altKeys(m);return K.length?K.map(k=>tile(m,k)).join(''):tile(m,null)};
-const tile=(m0,a)=>{const m=a?{...m0,...m0.alt[a]}:m0;return `<button class="tile" data-c="${esc(m.c)}"${a?` data-a="${a}"`:''}><i>${badge(m)}</i>${CMP.some(k=>k.split('~')[0]===m0.c)?'<span class="cmpk">✓ в сравнении</span>':''}<em>${mln(m.pr)}</em><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt="${esc(m.n)}" loading="lazy"><span>${esc(m.n)}<small>${esc(m0.ty.split(',')[0])}${a&&m0.dn&&m0.dn[a]?' ('+esc(m0.dn[a])+')':''}</small></span></button>`};
+const tile=(m0,a)=>{const m=a?{...m0,...m0.alt[a]}:m0;return `<button class="tile" data-c="${esc(m.c)}"${a?` data-a="${a}"`:''}><i>${badge(m)}</i>${(()=>{const k=m0.c+(a?'~'+a:''),on=CMP.includes(k)||(!a&&CMP.some(x=>x.split('~')[0]===m0.c));return `<span class="tck${on?' on':''}" data-tc="${esc(k)}" role="checkbox" aria-checked="${on}" tabindex="0" aria-label="${on?'Убрать из сравнения':'Добавить к сравнению'}: ${esc(m.n)}">${on?'✓ В сравнении':'+ Сравнить'}</span>`})()}<em>${mln(m.pr)}</em><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt="${esc(m.n)}" loading="lazy"><span>${esc(m.n)}<small>${esc(m0.ty.split(',')[0])}${a&&m0.dn&&m0.dn[a]?' ('+esc(m0.dn[a])+')':''}</small></span></button>`};
 function drawHome(){
   document.querySelectorAll('#tb [data-brand]').forEach(x=>{const o=sel.br.size===1&&sel.br.has(x.dataset.brand);x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});
   document.getElementById('chips').innerHTML=QUICK.map(([k,v,l])=>`<button data-g="${k}" data-v="${v}" aria-pressed="${sel[k].has(v)}">${l}</button>`).join('');
@@ -296,6 +302,9 @@ function drawHome(){
   document.getElementById('bands').innerHTML=html||'<p class="empty">Нет моделей по этому фильтру.</p>';
   const n=nSel();document.getElementById('advN').textContent=n||'';document.getElementById('reset').hidden=!n;
   document.getElementById('found').textContent=`Найдено: ${L.length} ${word(L.length)}`;
+  const KS=L.flatMap(m=>{const K=altKeys(m);return K.length?K.map(a=>m.c+'~'+a):[m.c]});
+  const ca=document.getElementById('cmpAll');ca.hidden=!n||KS.length<2;ca.dataset.keys=KS.join(',');
+  ca.innerHTML=KS.length<=4?`<span>По фильтру найдено: <b>${KS.length} ${word(KS.length)}</b></span><button id="cmpAllGo">Сравнить все найденные (${KS.length})</button>`:`<span>По фильтру найдено: <b>${KS.length} ${word(KS.length)}</b>. Отметьте до 4 моделей кнопкой «+ Сравнить» на плитке</span><button id="cmpAllGo">Сравнить первые 4</button>`;
   drawPanel();
 }
 function drawPanel(){
@@ -314,6 +323,7 @@ const linkTo=(h,src)=>(OWN?location.origin+location.pathname:PUB)+(src?'?utm_sou
 let CMP=[];try{CMP=JSON.parse(localStorage.getItem('cmp')||'[]')}catch(e){}
 const saveCmp=()=>{try{localStorage.setItem('cmp',JSON.stringify(CMP))}catch(e){}drawHome();drawBar()};
 const getM=k=>{const [c,a]=k.split('~'),m0=byC[c];return m0?(a&&m0.alt&&m0.alt[a]?{...m0,...m0.alt[a]}:m0):null};
+function togCmp(k){const c=k.split('~')[0];const i=CMP.findIndex(x=>x===k||(!k.includes('~')&&x.split('~')[0]===c));if(i>=0){delete TRS[CMP[i]];CMP.splice(i,1)}else{if(CMP.length>=4){const d=CMP.shift();delete TRS[d]}CMP.push(k);try{ym(116381973,'reachGoal','add_compare')}catch(e){}}saveTrs();saveCmp()}
 function drawBar(){const b=document.getElementById('cbar');const L=CMP.map(getM).filter(Boolean);b.hidden=!L.length||document.body.classList.contains('cm');document.getElementById('cbn').textContent='Сравнение: '+L.map(m=>m.n).join(', ');document.getElementById('cgo').textContent='Сравнить ('+L.length+')';}
 const FU={b:'Бензин',d:'Дизель',h:'Гибрид',g:'Газ / бензин'},KP={auto:'Автомат',robot:'Робот',manual:'Механика',hyb:'Гибридная'},DR={front:'Передний',part:'Подключаемый полный (Part-Time)',tod:'Автоматический полный (TOD)',awd:'Полный (муфта)',r:'4×2','4wd':'Полный'};
 const lst=(a,M)=>a&&a.length?a.map(x=>M?M[x]||x:x).join(', '):'—';
@@ -397,6 +407,8 @@ function drawPages(m){
 function home(){vi=0;if(location.hash){history.pushState(null,'',location.pathname+location.search)}show()}
 function resetAll(){com='with';G.forEach(x=>sel[x[0]].clear());drawHome()}
 document.addEventListener('click',e=>{
+  const tc=e.target.closest('[data-tc]');if(tc){togCmp(tc.dataset.tc);return}
+  if(e.target.closest('#cmpAllGo')){CMP=document.getElementById('cmpAll').dataset.keys.split(',').slice(0,4);TRS={};saveTrs();saveCmp();location.hash='cmp';return}
   const t=e.target.closest('.tile');if(t){vi=0;location.hash=t.dataset.c+(t.dataset.a?'~'+t.dataset.a:'');return}
   const br=e.target.closest('[data-brand]');if(br){const S=sel.br,b=br.dataset.brand;if(S.size===1&&S.has(b))S.clear();else{S.clear();S.add(b)}if(location.hash){last='';home()}drawHome();scrollTo(0,0);return}
   const g=e.target.closest('[data-g]');if(g){const S=sel[g.dataset.g];S.has(g.dataset.v)?S.delete(g.dataset.v):S.add(g.dataset.v);drawHome();return}
@@ -420,7 +432,7 @@ document.addEventListener('click',e=>{
   const rm=e.target.closest('[data-rm]');if(rm){delete TRS[rm.dataset.rm];saveTrs();CMP=CMP.filter(x=>x!==rm.dataset.rm);saveCmp();drawCmp();return}
   if(e.target.closest('[data-back]'))home();
 });
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeP();if(e.key==='Escape'){const p=document.getElementById('pick');if(p&&!p.hidden)closePick()}if((e.key==='Enter'||e.key===' ')&&e.target.id==='lp'){e.preventDefault();e.target.click()}if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.brand){e.preventDefault();e.target.click()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeP();if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.tc){e.preventDefault();togCmp(e.target.dataset.tc);return}if(e.key==='Escape'){const p=document.getElementById('pick');if(p&&!p.hidden)closePick()}if((e.key==='Enter'||e.key===' ')&&e.target.id==='lp'){e.preventDefault();e.target.click()}if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.brand){e.preventDefault();e.target.click()}});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 fetch('models.json').then(r=>r.json()).then(d=>{M=d;M.forEach(m=>byC[m.c]=m);drawHome();show()});
 }

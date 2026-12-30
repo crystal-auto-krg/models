@@ -324,6 +324,7 @@ body.noscroll{overflow:hidden}
 .ct.n2 thead td:not(.addc){max-width:420px}
 
 .ct tbody th,.ct tbody td{vertical-align:middle}
+.cst.nt{transition:none}
 </style>
 <section id="model" aria-live="polite">
   <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>
@@ -438,8 +439,9 @@ function drawCmp(){
   if(ONLYD)body=body.replace(/<tr class="gr"><th colspan="\d+">[^<]*<\/th><\/tr>(?=<tr class="gr"|$)/g,'');
   const prev=window._cmpVals||{};
   const stick=L.length?`<div class="cst" id="cst" aria-hidden="false"><div class="cstl">Сравнение</div>${L.map(([k,m,i])=>{const t=i>=0?m.tr[i]:null;return `<div class="csc"><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><div class="csx"><b>${esc(m.n)}</b>${m.tr&&m.tr.length>1?`<select data-trs="${esc(k)}" aria-label="Комплектация ${esc(m.n)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select>`:`<small>${esc(t?(t.n==='—'?t.s:t.n+' · '+t.s):m.ty)}</small>`}<span class="csp">${t?fmt(t.p):esc(mln(m.pr))}</span></div></div>`}).join('')}${can?'<div class="csc csa"><button data-pick>+ Добавить</button></div>':''}</div>`:'';
+  const wasOn=!!document.querySelector('#cst.on');
   document.getElementById('ctw').innerHTML=stick+(L.length>1?`<div class="tog"><button data-od="0" class="${ONLYD?'':'on'}">Все характеристики</button><button data-od="1" class="${ONLYD?'on':''}">Только различия</button>${can?'<button class="madd" data-pick>+ Добавить</button>':''}<span class="lg"><span class="y">●</span> есть &nbsp; <span class="n">—</span> нет или не указано в прайсе</span></div>`:'')+`<table class="ct n${n}" style="--m:${L.length}"><thead><tr><th></th>${head}${addCol}</tr></thead><tbody>${L.length?body:''}</tbody></table>`+(L.length?'':'<p>Выберите модели для сравнения: до 4 моделей.</p>');
-  const cst=document.getElementById('cst');if(cst){cst.style.setProperty('--n',n);cst.style.setProperty('--m',L.length);const th=document.querySelector('.ct thead');if(window._io)window._io.disconnect();window._io=new IntersectionObserver(([e])=>cst.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0),{rootMargin:'-'+(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||84)+'px 0px 0px 0px'});window._io.observe(th)}
+  const cst=document.getElementById('cst');if(cst){if(wasOn){cst.classList.add('on','nt');requestAnimationFrame(()=>requestAnimationFrame(()=>cst.classList.remove('nt')))}cst.style.setProperty('--n',n);cst.style.setProperty('--m',L.length);const th=document.querySelector('.ct thead');if(window._io)window._io.disconnect();window._io=new IntersectionObserver(([e])=>cst.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0),{rootMargin:'-'+(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||84)+'px 0px 0px 0px'});window._io.observe(th)}
   // flash changed cells
   const cur={};document.querySelectorAll('.ct tbody tr:not(.gr):not(.lr)').forEach(tr=>{const h=tr.querySelector('th').textContent;[...tr.querySelectorAll('td:not(.addc)')].forEach((td,ci)=>{const key=h+'|'+(L[ci]||[])[0];cur[key]=td.innerHTML;if(window._flashCol===L[ci]?.[0]&&prev[key]!==undefined&&prev[key]!==td.innerHTML)td.classList.add('chg')})});window._cmpVals=cur;window._flashCol=null;
   const se=document.getElementById('addSel');if(se)se.addEventListener('change',()=>{if(se.value){CMP.push(se.value);saveCmp();drawCmp()}});

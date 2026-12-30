@@ -37,12 +37,14 @@ ym(116381973, "init", {ssr:true, webvisor:true, clickmap:true, accurateTrackBoun
 .top .lp{cursor:pointer}
 .top .lp img{height:36px;width:auto;display:block}
 .top .hb{display:none;align-self:center;margin-left:18px;background:#fff;color:#0B1F3A}body.m .top .hb{display:inline-flex;align-items:center}
-.tb{flex:1;display:flex;justify-content:safe center;align-items:stretch;min-width:0}
+.tb{flex:1;display:flex;justify-content:flex-start;align-items:stretch;min-width:0}
 .tb button{background:none;border:0;border-left:1px solid rgba(255,255,255,.14);padding:0 28px;display:flex;align-items:center;cursor:pointer;border-radius:0;transition:background .2s}
 .tb button:first-child{border-left:0}
 .tb button:hover{background:rgba(255,255,255,.06)}
 .tb button.on{background:rgba(255,255,255,.1);box-shadow:inset 0 -3px 0 #fff}
 .tb img{display:block;width:auto}.tb .l-haval{height:15px}.tb .l-changan{height:17px}.tb .l-gwm{height:20px}.tb .l-jac{height:26px}.tb .l-kia{height:17px}.tb .l-tank{height:40px}
+.who{display:none;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;color:#fff;padding:0 6px 0 20px;gap:3px;flex:none;white-space:nowrap}.who b{font-size:16px}.who span{font-size:13px;color:#aab6c8}
+@media(min-width:1700px){.who{display:flex}body.m .who,body.cm .who{display:none}}
 .top .cts{align-self:center;padding:0 28px 0 12px;flex:none}
 .top .cts a{background:#fff;color:#0B1F3A}.top .cts a.ml{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
 .tb button{flex:none}
@@ -63,6 +65,7 @@ ym(116381973, "init", {ssr:true, webvisor:true, clickmap:true, accurateTrackBoun
 <header class="top">
   <div class="lp" id="lp" role="button" tabindex="0" title="Весь модельный ряд, сбросить фильтры"><img src="logo.png" alt="Crystal Auto — весь модельный ряд"><small class="tag">Официальный дилер HAVAL, CHANGAN, TANK и GWM<br>в Караганде · коммерческий транспорт JAC и KIA</small></div><button class="back hb" data-back>‹ Назад<span class="ht">&nbsp;к модельному ряду</span></button>
   <nav class="tb" id="tb" aria-label="Бренды"><button data-brand="HAVAL" aria-pressed="false" title="Показать только HAVAL"><img class="l-haval" src="b/haval_w.png" alt="HAVAL"></button><button data-brand="CHANGAN" aria-pressed="false" title="Показать только CHANGAN"><img class="l-changan" src="b/changan_w.png" alt="CHANGAN"></button><button data-brand="TANK" aria-pressed="false" title="Показать только TANK"><img class="l-tank" src="b/tank.png" alt="TANK"></button><button data-brand="GWM" aria-pressed="false" title="Показать только GWM"><img class="l-gwm" src="b/gwm_w.png" alt="GWM"></button><button data-brand="JAC" aria-pressed="false" title="Показать только JAC"><img class="l-jac" src="b/jac_w.png" alt="JAC"></button><button data-brand="KIA" aria-pressed="false" title="Показать только KIA"><img class="l-kia" src="b/kia_w.png" alt="KIA"></button></nav>
+  <div class="who"><b>Евгений Тюнин</b><span>Корпоративные клиенты · Караганда</span></div>
   <nav class="cts" aria-label="Связаться">
     <a href="tel:+77007997529"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="tx">+7 700 799 75 29</span></a>
     <a class="ml" href="mailto:e.tyunin@crystal-auto.kz"><svg viewBox="0 0 24 24"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm9 7.2L4.4 7H4v1.2l8 5.4 8-5.4V7h-.4z"/></svg><span class="tx">Почта</span></a>

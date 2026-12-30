@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Модельный ряд Кристалл-Авто</title>
+<meta name="claude:search" content="Интерактивный модельный ряд автосалона: каждая марка (Haval, Changan, Tank, GWM) идёт своей цветной полосой с плитками моделей, сверху быстрые фильтры по кузову, гибриду и полному приводу и кнопки связи. Нажатие на плитку открывает страницу модели с фото, главными цифрами, цветами, салоном и прайсом; нажатие на прайс или кнопку «Назад» возвращает к плиткам. Похоже на электронный каталог или мини-сайт дилера.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b1f3a;--mut:#6b7480;--line:#e3e7ee;--card:#f3f5f9;--navy:#0b1f3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #2a6bc4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:#0B1F3A;display:flex;align-items:stretch;min-height:76px;padding:0}
+.top .lp{background:#fff;display:flex;align-items:center;padding:0 34px;flex:none}
+.top .tag{display:none}
+.top .lp img{height:36px;width:auto;display:block}
+.top .hb{display:none;align-self:center;margin-left:18px;background:#fff;color:#0B1F3A}body.m .top .hb{display:inline-flex;align-items:center}
+.tb{flex:1;display:flex;justify-content:safe center;align-items:stretch;min-width:0}
+.tb button{background:none;border:0;border-left:1px solid rgba(255,255,255,.14);padding:0 28px;display:flex;align-items:center;cursor:pointer;border-radius:0;transition:background .2s}
+.tb button:first-child{border-left:0}
+.tb button:hover{background:rgba(255,255,255,.06)}
+.tb button.on{background:rgba(255,255,255,.1);box-shadow:inset 0 -3px 0 #fff}
+.tb img{display:block;width:auto}.tb .l-haval{height:15px}.tb .l-changan{height:17px}.tb .l-gwm{height:20px}.tb .l-jac{height:26px}.tb .l-kia{height:17px}.tb .l-tank{height:40px}
+.top .cts{align-self:center;padding:0 28px 0 12px;flex:none}
+.top .cts a{background:#fff;color:#0B1F3A}.top .cts a.ml{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.tb button{flex:none}
+@media(max-width:1500px){.tb button{padding:0 15px}.tb .l-haval{height:13px}.tb .l-changan{height:15px}.tb .l-gwm{height:17px}.tb .l-jac{height:22px}.tb .l-kia{height:15px}.tb .l-tank{height:36px}}
+@media(max-width:1800px){body.m .top .hb .ht,body.cm .top .hb .ht{display:none}}
+@media(max-width:1340px){.top{flex-wrap:wrap}.top .lp{order:1;min-height:76px}}
+@media(min-width:1100px) and (max-width:1340px){.top .lp{min-height:84px}}
+@media(max-width:1340px){.top .hb{order:2}.top .cts{order:3;margin-left:auto}.tb{order:4;flex:0 0 100%;justify-content:safe center;overflow-x:auto;height:52px;border-top:1px solid rgba(255,255,255,.14);scrollbar-width:none}.tb button{flex:none;padding:0 18px}}
+@media(max-width:720px){.top .hb{margin-left:10px;padding:8px 14px;font-size:14px}.top .hb .ht{display:none}.top .lp{padding:0 14px;min-height:60px}.top .lp img{height:26px}.top .cts{padding:0 12px 0 8px}.tb .l-haval{height:12px}.tb .l-changan{height:13px}.tb .l-gwm{height:16px}.tb .l-jac{height:21px}.tb .l-kia{height:13px}.tb .l-tank{height:32px}}
+.cts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cts a{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;background:var(--navy);color:#fff;white-space:nowrap}
+.cts a.wa{background:#1fa855}
+.cts a.ml{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.cts svg{width:16px;height:16px;fill:currentColor;flex:none}
+@media(max-width:720px){.cts{flex-wrap:nowrap}.cts a{padding:8px 13px}.cts a .tx{display:none}}
+</style>
+<header class="top">
+  <div class="lp"><img src="logo.png" alt="Crystal Auto"><small class="tag">Официальный дилер HAVAL, CHANGAN, TANK и GWM<br>в Караганде · коммерческий транспорт JAC и KIA</small></div><button class="back hb" data-back>‹ Назад<span class="ht">&nbsp;к модельному ряду</span></button>
+  <nav class="tb" id="tb" aria-label="Бренды"><button data-brand="HAVAL" aria-pressed="false" title="Показать только HAVAL"><img class="l-haval" src="b/haval_w.png" alt="HAVAL"></button><button data-brand="CHANGAN" aria-pressed="false" title="Показать только CHANGAN"><img class="l-changan" src="b/changan_w.png" alt="CHANGAN"></button><button data-brand="TANK" aria-pressed="false" title="Показать только TANK"><img class="l-tank" src="b/tank.png" alt="TANK"></button><button data-brand="GWM" aria-pressed="false" title="Показать только GWM"><img class="l-gwm" src="b/gwm_w.png" alt="GWM"></button><button data-brand="JAC" aria-pressed="false" title="Показать только JAC"><img class="l-jac" src="b/jac_w.png" alt="JAC"></button><button data-brand="KIA" aria-pressed="false" title="Показать только KIA"><img class="l-kia" src="b/kia_w.png" alt="KIA"></button></nav>
+  <nav class="cts" aria-label="Связаться">
+    <a href="tel:+77007997529"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="tx">+7 700 799 75 29</span></a>
+    <a class="ml" href="mailto:e.tyunin@crystal-auto.kz"><svg viewBox="0 0 24 24"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm9 7.2L4.4 7H4v1.2l8 5.4 8-5.4V7h-.4z"/></svg><span class="tx">Почта</span></a>
+  </nav>
+</header>
+
+<style>
+#home{max-width:1440px;margin:0 auto;padding:20px 32px 28px}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:12px}
+.ttl h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0;font-weight:800}
+.ttl p{margin:4px 0 0;color:var(--mut);font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:38px;padding:6px 14px;border-radius:999px;border:1.5px solid #d9dee6;background:#fff;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.adv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+#advBtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--navy);background:#fff;font-weight:700;font-size:14px}
+#advBtn svg{width:16px;height:16px;fill:currentColor}
+#advN{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--navy);color:#fff;font-size:12px;text-align:center}
+#advN:empty{display:none}
+#found{color:var(--mut);font-size:14px}
+.link{border:0;background:none;color:#2a6bc4;font-weight:700;text-decoration:underline;min-height:40px}
+.band{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0 0 12px;border-radius:14px;overflow:hidden;background:var(--card)}
+.band .lb{background:var(--c);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;cursor:pointer;transition:filter .2s}
+.band .lb:hover{filter:brightness(1.12)}
+.band .lb small i{display:block;font-style:normal;margin-top:6px;opacity:.9;text-decoration:underline}
+.band .lb b{font-size:20px;letter-spacing:.05em;font-weight:800}
+.band .lb small{opacity:.85;font-size:13px}
+.row{display:flex;gap:10px;padding:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.tile{flex:0 0 210px;scroll-snap-align:start;position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#dde3ea;text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.tile:hover img{transform:scale(1.05)}
+.tile span{position:absolute;inset:auto 0 0 0;padding:20px 10px 8px;background:linear-gradient(transparent,rgba(11,31,58,.92));color:#fff;font-weight:800;font-size:15px;line-height:1.15}
+.tile small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.tile i{position:absolute;top:8px;left:8px;font-style:normal;font-size:10px;font-weight:800;padding:3px 7px;border-radius:5px;background:#fff;color:var(--navy)}
+.tile em{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;font-weight:800;padding:3px 7px;border-radius:5px;background:rgba(11,31,58,.85);color:#fff}
+.empty{padding:18px;color:var(--mut)}
+/* layout + filter panel */
+#pan header small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+#ov{position:fixed;inset:0;z-index:20;background:rgba(11,31,58,.45);display:flex;justify-content:flex-end}
+#ov[hidden]{display:none}
+#pan{background:#fff;width:min(440px,100%);height:100%;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2);animation:sl .25s ease}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+#pan header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+#pan header b{font-size:20px}
+#x{border:0;background:var(--card);width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}
+#grp{overflow-y:auto;padding:8px 20px 20px;flex:1}
+#grp h3{margin:16px 0 8px;font-size:13px;letter-spacing:.06em;color:var(--mut);font-weight:800;text-transform:uppercase}
+#grp .chips button{min-height:38px;font-size:13px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--card);border-radius:12px;padding:4px}
+.seg button{border:0;border-radius:9px;background:none;min-height:40px;font-weight:700;font-size:13px;padding:4px 6px}
+.seg button[aria-pressed=true]{background:#2d6e7e;color:#fff}
+#pan footer{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+#apply{flex:1;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;min-height:48px;font-size:16px}
+@media(min-width:1100px){
+ .top{min-height:84px}
+ .top .lp{width:320px;box-sizing:border-box;padding:10px 20px 10px 24px;background:#fafbfd;border-right:1px solid var(--line);flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+ .top .lp img{height:34px}
+ .top .tag{display:block;font-size:10.5px;line-height:1.4;color:#6b7482;white-space:nowrap}
+ .ttl p{display:none}
+ #lay{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
+ #ov,#ov[hidden]{display:block;position:sticky;top:var(--hh,76px);height:calc(100vh - var(--hh,76px));background:none;z-index:1}
+ #pan{width:auto;height:100%;box-shadow:none;border-right:1px solid var(--line);animation:none;background:#fafbfd}
+ #pan header{padding:22px 24px 14px;border-bottom:0}
+ #pan header b{font-size:22px}
+ #x,#apply,#advBtn,#chips,.dsk-off{display:none!important}
+ #grp{padding:0 24px 20px}
+ #pan footer{padding:12px 24px;justify-content:flex-start}
+ #home{max-width:none;margin:0;padding:24px 32px 28px}
+ .adv{display:none}
+ .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));overflow:visible}
+ .tile{flex:none;width:auto}
+}
+@media(max-width:720px){#home{padding:14px 14px 24px}.band{grid-template-columns:minmax(0,1fr)}.band .lb{flex-direction:row;align-items:center;padding:10px 14px}.tile{flex-basis:170px}}
+</style>
+<div id="lay">
+<div id="ov" hidden>
+  <div id="pan" role="dialog" aria-modal="true" aria-labelledby="pt">
+    <header><div><b id="pt">Подбор автомобиля</b><small id="pcnt"></small></div><button id="x" aria-label="Закрыть">×</button></header>
+    <div id="grp"></div>
+    <footer><button class="link" id="reset2">Сбросить</button><button id="apply"></button></footer>
+  </div>
+</div>
+<main id="home">
+  <div class="ttl">
+    <div><p>Официальный дилер HAVAL, CHANGAN, TANK и GWM в Караганде · коммерческий транспорт JAC и KIA</p></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="adv"><button id="advBtn"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm4 6h10v2H7zm3 6h4v2h-4z"/></svg>Расширенный поиск <span id="advN"></span></button><span id="found"></span><button class="link" id="reset" hidden>Сбросить</button></div>
+  <div id="bands"></div>
+</main>
+</div>
+
+<style>
+#model{display:none;max-width:860px;margin:0 auto;padding:16px 20px 36px}
+body.m #home,body.m #ov,body.cm #home,body.cm #ov{display:none!important}body.m #lay,body.cm #lay{display:block}body.m #model{display:block}
+body.cm .top .hb{display:inline-flex;align-items:center}
+.shr{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.shr button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 16px;border-radius:999px;font:700 14px Arial,sans-serif;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+.shr button.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+.shr button.on{background:var(--navy);color:#fff}
+.shr svg{width:16px;height:16px;fill:currentColor}
+.cpy{display:none;font-size:13px;color:var(--mut);margin:-6px 0 12px}.cpy.show{display:block}.cpy input{width:100%;max-width:520px;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.tile .cmpk{position:absolute;left:8px;bottom:44px;background:#fff;color:var(--navy);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+#cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9;background:var(--navy);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(11,31,58,.35);font-size:14px;max-width:calc(100vw - 24px)}
+#cbar[hidden]{display:none}#cbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cbar button{border:0;border-radius:999px;padding:9px 16px;font:700 14px Arial,sans-serif;cursor:pointer;background:#fff;color:var(--navy);white-space:nowrap}
+#cbar button.x{background:transparent;color:#fff;padding:9px 10px}
+#cmpv{display:none;max-width:1200px;margin:0 auto;padding:18px 20px 40px}body.cm #cmpv{display:block}
+#cmpv h1{margin:0 0 14px;font-size:clamp(26px,4vw,38px)}
+.ctw{overflow-x:auto}.ct{border-collapse:separate;border-spacing:0;width:100%;min-width:560px;table-layout:fixed}
+.ct th,.ct td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+.ct th{width:150px;color:var(--mut);font-weight:600;font-size:13px}
+.ct thead td{border-bottom:0}.ct thead img{width:100%;border-radius:12px;display:block;margin-bottom:8px}
+.ct thead b{display:block;font-size:18px}.ct thead small{color:var(--mut)}
+.ct .pr{font-weight:800;font-size:17px}
+.ct .kk span{display:inline-block;margin:0 6px 6px 0;padding:4px 9px;border-radius:8px;background:#eef1f5;font-size:13px}
+.ct .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ct .act button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;font:700 13px Arial,sans-serif;cursor:pointer}.ct .act button.o{background:var(--navy);color:#fff}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 12px}
+.mh small{display:block;color:var(--c);font-weight:800;font-size:13px;letter-spacing:.08em}
+.mh h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800}
+.back{border:0;border-radius:999px;background:var(--navy);color:#fff;padding:10px 20px;font-weight:700;min-height:44px}
+.back.big{display:block;width:100%;max-width:440px;margin:22px auto 0;font-size:17px;padding:14px 22px}
+.photo{display:block;width:100%;border:0;padding:0;border-radius:14px;overflow:hidden;background:#dde3ea}
+.photo img{display:block;width:100%;height:auto}
+.tile.hl{outline:3px solid var(--navy);outline-offset:3px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kp div{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px}
+.kp b{display:block;font-size:24px;line-height:1.1}
+.kp span{font-size:12px;opacity:.75;text-transform:lowercase}
+.sec{font-size:13px;letter-spacing:.08em;color:var(--c);font-weight:800;margin:24px 0 8px;text-transform:uppercase}
+.colors img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.pages .pg,.pages button{display:block;width:100%;border:0;padding:0;margin:0 0 12px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 10px rgba(11,31,58,.14)}
+.pages img{display:block;width:100%;height:auto}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.dl:empty{display:none}
+.dl a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--navy);font-weight:700;font-size:14px;text-decoration:none;color:var(--navy);background:#fff}
+.hint{color:var(--mut);font-size:13px;margin:-2px 0 10px}
+.mgr{display:flex;align-items:center;gap:16px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px;margin-top:22px;flex-wrap:wrap}
+.mgr img{width:64px;height:64px;border-radius:50%}
+.mgr div{flex:1 1 220px}
+.mgr b{font-size:19px;display:block}
+.mgr span{font-size:13px;opacity:.8}
+.mgr .ph{flex:none;text-align:right;font-size:18px;font-weight:800}
+.mgr .ph span{display:block;font-weight:400}
+@media(max-width:560px){.kp b{font-size:20px}.mgr .ph{text-align:left}}
+@media(max-width:720px){.ct{min-width:0}.ct td{overflow-wrap:anywhere;hyphens:auto}.ct th{width:70px;font-size:11px}.ct th,.ct td{padding:8px 5px;font-size:13px}.ct thead b{font-size:15px}.ct .pr{font-size:14px}.ct .kk span{font-size:11px;padding:3px 6px}.ct .act button{padding:5px 9px;font-size:12px}}
+</style>
+<section id="model" aria-live="polite">
+  <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>
+  <div class="shr"><button class="wa" id="shWa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Отправить в WhatsApp</button><button id="shCp"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></svg>Скопировать ссылку</button><button id="shCmp">+ К сравнению</button></div>
+  <div class="cpy" id="cpy"></div>
+  <div class="photo"><img id="mp" alt=""></div>
+  <div class="kp" id="kp"></div>
+  <div id="colB"><div class="sec">Цвета и салон</div>
+  <div class="colors"><img id="mc" alt=""></div></div>
+  <div class="sec" id="prT">Прайс</div>
+  <div class="chips" id="vars" style="margin-bottom:12px"></div>
+    <div class="dl" id="dl"></div>
+  <div class="pages" id="pages"></div>
+  <button class="back big" data-back>‹ Назад к модельному ряду</button>
+  <div class="mgr"><img src="me.png" alt="Евгений Тюнин"><div><span>Ваш менеджер</span><b>Евгений Тюнин</b><span>Специалист по работе с корпоративными клиентами · ТОО «Кристалл-Авто»</span></div><div class="ph">+7 700 799 75 29<span>e.tyunin@crystal-auto.kz</span></div></div>
+</section>
+<section id="cmpv" aria-live="polite"><h1>Сравнение моделей</h1><div class="ctw" id="ctw"></div><button class="back big" data-back>‹ Назад к модельному ряду</button></section>
+
+<script>
+{
+const C={HAVAL:'#9a7442',CHANGAN:'#2a6bc4',TANK:'#5e7a3a',GWM:'#8c2f39',JAC:'#2d6e7e',KIA:'#3d4f66'};
+const ORDER=['HAVAL','CHANGAN','TANK','GWM','JAC','KIA'];
+const BR=['HAVAL','CHANGAN','TANK','GWM','JAC','KIA'];
+const anyAwd=m=>m.drv.some(d=>d!=='front'&&d!=='r');
+const G=[
+ ['br','Марка',BR.map(b=>[b,b,m=>m.b===b])],
+ ['body','Кузов',[['Кроссовер','Кроссовер'],['Внедорожник','Внедорожник'],['Пикап','Пикап'],['Седан','Седан'],['Микроавтобус','Микроавтобус'],['Грузовик','Грузовик / фургон']].map(([v,l])=>[v,l,m=>m.bodies.includes(v)])],
+ ['fuel','Двигатель',[['b','Бензин',m=>m.fuel.includes('b')],['d','Дизель',m=>m.fuel.includes('d')],['h','Гибрид',m=>m.fuel.includes('h')],['g','Газ / бензин',m=>m.fuel.includes('g')]]],
+ ['vol','Объём двигателя',[['v1','до 1,5 л',m=>m.vol.some(v=>v<=1.5)],['v2','1,6–2,0 л',m=>m.vol.some(v=>v>1.5&&v<=2.0)],['v3','2,1–3,0 л',m=>m.vol.some(v=>v>2.0&&v<=3.0)],['v4','более 3 л',m=>m.vol.some(v=>v>3.0)]]],
+ ['kpp','Коробка передач',[['auto','Автомат',m=>m.kpp.includes('auto')],['robot','Робот',m=>m.kpp.includes('robot')],['manual','Механика',m=>m.kpp.includes('manual')],['hyb','Гибридная',m=>m.kpp.includes('hyb')]]],
+ ['drv','Привод',[['any4','Любой полный',anyAwd],['front','Передний',m=>m.drv.includes('front')],['part','Подключаемый полный (Part-Time)',m=>m.drv.includes('part')],['tod','Автоматический полный (TOD)',m=>m.drv.includes('tod')],['awd','Полный (муфта)',m=>m.drv.includes('awd')],['r','4×2 (коммерческий)',m=>m.drv.includes('r')]]],
+ ['seats','Количество мест',[['3','3',m=>m.seats.includes(3)],['5','5',m=>m.seats.includes(5)],['7','7 (третий ряд)',m=>m.seats.includes(7)],['8','8 и более',m=>m.seats.some(x=>x>=8)]]],
+ ['frame','Конструкция',[['f','Рамная',m=>m.frame===true],['u','Несущий кузов',m=>m.frame===false]]],
+ ['lic','Категория прав',[['B','B',m=>m.lic.includes('B')],['C','C',m=>m.lic.includes('C')]]],
+ ['mass','Полная масса',[['m1','до 3,5 т',m=>m.mass.some(x=>x<=3500)],['m2','3,5–7,5 т',m=>m.mass.some(x=>x>3500&&x<=7500)],['m3','7,5–12 т',m=>m.mass.some(x=>x>7500&&x<=12000)],['m4','более 12 т',m=>m.mass.some(x=>x>12000)]]],
+ ['pr','Бюджет, от',[['10','до 10 млн ₸',m=>m.pr<10e6],['15','10–15 млн ₸',m=>m.pr>=10e6&&m.pr<15e6],['20','15–20 млн ₸',m=>m.pr>=15e6&&m.pr<20e6],['99','от 20 млн ₸',m=>m.pr>=20e6]]]];
+const QUICK=[['body','Кроссовер','Кроссовер'],['body','Внедорожник','Внедорожник'],['body','Пикап','Пикап'],['body','Седан','Седан'],['fuel','h','Гибрид'],['drv','any4','Полный привод']];
+const COM=[['with','Все модели'],['only','Коммерческий транспорт']];
+const sel={};G.forEach(g=>sel[g[0]]=new Set());
+let M=[],byC={},com='with',vi=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const word=n=>n%10==1&&n%100!=11?'модель':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'модели':'моделей';
+const mln=p=>'от '+(p/1e6).toFixed(1).replace('.',',').replace(',0','')+' млн ₸';
+const pass=m=>G.every(([k,,o])=>!sel[k].size||o.some(([v,,fn])=>sel[k].has(v)&&fn(m)));
+const comOk=m=>com==='with'?true:com==='off'?!m.com:!!m.com;
+const list=()=>M.filter(m=>pass(m)&&comOk(m));
+const nSel=()=>G.reduce((a,g)=>a+sel[g[0]].size,0)+(com!=='with'?1:0);
+const badge=m=>m.com?(m.fuel.includes('d')?'ДИЗЕЛЬ':m.fuel.includes('g')?'ГАЗ / БЕНЗИН':'БЕНЗИН'):m.hy?'ГИБРИД':m.fuel.includes('d')?'БЕНЗИН / ДИЗЕЛЬ':'ДВС';
+const altKeys=m=>m.alt&&m.alt.part&&sel.drv.has('part')?Object.keys(m.alt).filter(k=>sel.drv.has(k)):[];
+const tiles=m=>{const K=altKeys(m);return K.length?K.map(k=>tile(m,k)).join(''):tile(m,null)};
+const tile=(m0,a)=>{const m=a?{...m0,...m0.alt[a]}:m0;return `<button class="tile" data-c="${esc(m.c)}"${a?` data-a="${a}"`:''}><i>${badge(m)}</i>${CMP.some(k=>k.split('~')[0]===m0.c)?'<span class="cmpk">✓ в сравнении</span>':''}<em>${mln(m.pr)}</em><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt="${esc(m.n)}" loading="lazy"><span>${esc(m.n)}<small>${esc(m0.ty.split(',')[0])}${a&&m0.dn&&m0.dn[a]?' ('+esc(m0.dn[a])+')':''}</small></span></button>`};
+function drawHome(){
+  document.querySelectorAll('#tb [data-brand]').forEach(x=>{const o=sel.br.size===1&&sel.br.has(x.dataset.brand);x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});
+  document.getElementById('chips').innerHTML=QUICK.map(([k,v,l])=>`<button data-g="${k}" data-v="${v}" aria-pressed="${sel[k].has(v)}">${l}</button>`).join('');
+  const L=list();
+  const html=ORDER.map(b=>{const B=L.filter(m=>m.b===b);if(!B.length)return '';return `<div class="band" style="--c:${C[b]}"><div class="lb" data-brand="${b}" role="button" tabindex="0" title="Показать только ${b}"><b>${b}</b><small>${b==='JAC'||b==='KIA'?'коммерческий транспорт<br>':''}${B.length} ${word(B.length)}<i>${sel.br.size===1&&sel.br.has(b)?'показать все марки':'только '+b}</i></small></div><div class="row">${B.map(m=>tiles(m)).join('')}</div></div>`}).join('');
+  document.getElementById('bands').innerHTML=html||'<p class="empty">Нет моделей по этому фильтру.</p>';
+  const n=nSel();document.getElementById('advN').textContent=n||'';document.getElementById('reset').hidden=!n;
+  document.getElementById('found').textContent=`Найдено: ${L.length} ${word(L.length)}`;
+  drawPanel();
+}
+function drawPanel(){
+  document.getElementById('grp').innerHTML=`<h3>Показывать</h3><div class="seg">${COM.map(([v,l])=>`<button data-com="${v}" aria-pressed="${com===v}">${l}</button>`).join('')}</div>`+
+   G.map(([k,t,o])=>`<h3>${t}</h3><div class="chips">${o.map(([v,l])=>`<button data-g="${k}" data-v="${v}" aria-pressed="${sel[k].has(v)}">${l}</button>`).join('')}</div>`).join('');
+  const n=list().length;document.getElementById('pcnt').textContent=`Найдено: ${n} ${word(n)}`;document.getElementById('apply').textContent=n?`Показать ${n} ${word(n)}`:'Ничего не найдено';
+}
+const ov=document.getElementById('ov');
+const wide=()=>matchMedia('(min-width:1100px)').matches;
+function openP(){ov.hidden=false;document.body.style.overflow='hidden';document.getElementById('x').focus()}
+function closeP(){if(wide())return;ov.hidden=true;document.body.style.overflow=''}
+let last='';
+const PUB='https://claude.ai/artifact/Sep86WFYVjuPoXP9Ryq6Hv';
+const OWN=/crystal-auto\.kz$|github\.io$|netlify\.app$/.test(location.hostname);
+const linkTo=h=>(OWN?location.origin+location.pathname:PUB)+(h?'#'+h:'');
+let CMP=[];try{CMP=JSON.parse(localStorage.getItem('cmp')||'[]')}catch(e){}
+const saveCmp=()=>{try{localStorage.setItem('cmp',JSON.stringify(CMP))}catch(e){}drawHome();drawBar()};
+const getM=k=>{const [c,a]=k.split('~'),m0=byC[c];return m0?(a&&m0.alt&&m0.alt[a]?{...m0,...m0.alt[a]}:m0):null};
+function drawBar(){const b=document.getElementById('cbar');const L=CMP.map(getM).filter(Boolean);b.hidden=!L.length||document.body.classList.contains('cm');document.getElementById('cbn').textContent='Сравнение: '+L.map(m=>m.n).join(', ');document.getElementById('cgo').textContent=L.length>1?'Сравнить ('+L.length+')':'Добавьте ещё модель';}
+const FU={b:'Бензин',d:'Дизель',h:'Гибрид',g:'Газ / бензин'},KP={auto:'Автомат',robot:'Робот',manual:'Механика',hyb:'Гибридная'},DR={front:'Передний',part:'Подключаемый полный (Part-Time)',tod:'Автоматический полный (TOD)',awd:'Полный (муфта)',r:'4×2','4wd':'Полный'};
+const lst=(a,M)=>a&&a.length?a.map(x=>M?M[x]||x:x).join(', '):'—';
+function drawCmp(){
+  const L=CMP.map(k=>[k,getM(k)]).filter(x=>x[1]);
+  const rows=[['Цена',m=>`<span class="pr">${esc(mln(m.pr))}</span>`],['Кузов',m=>esc(m.ty)],['Двигатель',m=>esc(lst(m.fuel,FU))],['Объём, л',m=>esc(lst((m.vol||[]).map(v=>v.toFixed(1).replace('.',','))))],['Коробка',m=>esc(lst(m.kpp,KP))],['Привод',m=>esc(lst(m.drv,DR))],['Мест',m=>esc(lst(m.seats))],['Конструкция',m=>m.frame===true?'Рамная':m.frame===false?'Несущий кузов':'—'],['Ключевые цифры',m=>'<div class="kk">'+m.k.map(x=>`<span>${esc(x[0])} ${esc(/^[A-Z0-9\-\s]+$/.test(x[1])?x[1]:x[1].toLowerCase())}</span>`).join('')+'</div>']];
+  document.getElementById('ctw').innerHTML=L.length?`<table class="ct"><thead><tr><th></th>${L.map(([k,m])=>`<td><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b><div class="act"><button class="o" data-open="${esc(k)}">Открыть</button><button data-rm="${esc(k)}">Убрать</button></div></td>`).join('')}</tr></thead><tbody>${rows.map(([t,f])=>`<tr><th>${t}</th>${L.map(([k,m])=>`<td${t==='Ключевые цифры'?' class="kk"':''}>${f(m)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>Пока ничего не выбрано. Откройте модель и нажмите «+ К сравнению».</p>';
+}
+let curKey='';
+function show(){
+  document.body.classList.toggle('cm',location.hash==='#cmp');
+  if(location.hash==='#cmp'){document.body.classList.remove('m');drawCmp();drawBar();scrollTo(0,0);return}
+  const [hc,ha]=location.hash.slice(1).split('~'),m0=byC[hc],m=m0&&ha&&m0.alt&&m0.alt[ha]?{...m0,...m0.alt[ha]}:m0;
+  if(!m){document.body.classList.remove('m');drawBar();document.getElementById('pages').innerHTML='';if(last){const t=document.querySelector('.tile[data-c="'+last+'"]');if(t){requestAnimationFrame(()=>{t.scrollIntoView({block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)})}}return}
+  last=m.c;curKey=location.hash.slice(1);
+  {const on=CMP.includes(curKey);const b=document.getElementById('shCmp');b.textContent=on?'✓ В сравнении':'+ К сравнению';b.classList.toggle('on',on);document.getElementById('cpy').className='cpy';}
+  closeP();document.body.classList.add('m');
+  const s=document.getElementById('model');s.style.setProperty('--c',C[m.b]);
+  document.getElementById('mb').textContent=m.b+' · '+m.ty;
+  document.getElementById('mn').textContent=m.n;
+  const mp=document.getElementById('mp');mp.src=m.w||'w/'+m.c+'.jpg';mp.alt=m.n;
+  document.getElementById('kp').innerHTML=m.k.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+  document.getElementById('colB').hidden=!!m.com;
+  if(!m.com){const mc=document.getElementById('mc');mc.src=m.cimg||'c/'+m.c+'.jpg';mc.alt='Цвета и салон '+m.n}
+  document.getElementById('prT').textContent=m.com?'Коммерческое предложение':'Прайс';
+  drawPages(m);drawBar();scrollTo(0,0);
+}
+function drawPages(m){
+  document.getElementById('dl').innerHTML=(m.pdf||[]).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('');
+  const V=m.com?m.v:null;
+  document.getElementById('vars').innerHTML=V&&V.length>1?V.map((v,i)=>`<button data-vi="${i}" aria-pressed="${i===vi}">${esc(v.l)}</button>`).join(''):'';
+  const P=V?V[Math.min(vi,V.length-1)].p:m.p,nm=V?m.n+' — '+V[Math.min(vi,V.length-1)].l:m.n;
+  document.getElementById('pages').innerHTML=P.map((p,i)=>`<div class="pg"><img src="${esc(p)}" alt="${esc(nm)}, страница ${i+1}" loading="lazy"></div>`).join('');
+}
+function home(){vi=0;if(location.hash){history.pushState(null,'',location.pathname+location.search)}show()}
+function resetAll(){com='with';G.forEach(x=>sel[x[0]].clear());drawHome()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.tile');if(t){vi=0;location.hash=t.dataset.c+(t.dataset.a?'~'+t.dataset.a:'');return}
+  const br=e.target.closest('[data-brand]');if(br){const S=sel.br,b=br.dataset.brand;if(S.size===1&&S.has(b))S.clear();else{S.clear();S.add(b)}if(location.hash){last='';home()}drawHome();scrollTo(0,0);return}
+  const g=e.target.closest('[data-g]');if(g){const S=sel[g.dataset.g];S.has(g.dataset.v)?S.delete(g.dataset.v):S.add(g.dataset.v);drawHome();return}
+  const c=e.target.closest('[data-com]');if(c){com=c.dataset.com;drawHome();return}
+  const v=e.target.closest('[data-vi]');if(v){vi=+v.dataset.vi;drawPages(byC[location.hash.slice(1)]);return}
+  if(e.target.closest('#advBtn')){openP();return}
+  if(e.target.closest('#x')||e.target.closest('#apply')||(e.target===ov&&!wide())){closeP();return}
+  if(e.target.closest('#reset')||e.target.closest('#reset2')){resetAll();return}
+  if(e.target.closest('#shWa')){const m=getM(curKey);const txt=`${m.b} ${m.n} — ${mln(m.pr)}. Прайс, фото и комплектации: ${linkTo(curKey)}\nЕвгений Тюнин, Кристалл-Авто, +7 700 799 75 29`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
+  if(e.target.closest('#shCp')){const u=linkTo(curKey),box=document.getElementById('cpy');const ok=()=>{box.textContent='Ссылка скопирована: '+u;box.className='cpy show'};const fail=()=>{box.innerHTML='Скопируйте ссылку: <input readonly>';const i=box.querySelector('input');i.value=u;box.className='cpy show';i.focus();i.select()};try{navigator.clipboard.writeText(u).then(ok,fail)}catch(err){fail()}return}
+  if(e.target.closest('#shCmp')){const i=CMP.indexOf(curKey);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=3)CMP.shift();CMP.push(curKey)}saveCmp();const on=CMP.includes(curKey),b=document.getElementById('shCmp');b.textContent=on?'✓ В сравнении':'+ К сравнению';b.classList.toggle('on',on);return}
+  if(e.target.closest('#cgo')){if(CMP.length>1)location.hash='cmp';return}
+  if(e.target.closest('#cx')){CMP=[];saveCmp();drawHome();return}
+  const op=e.target.closest('[data-open]');if(op){location.hash=op.dataset.open;return}
+  const rm=e.target.closest('[data-rm]');if(rm){CMP=CMP.filter(x=>x!==rm.dataset.rm);saveCmp();drawCmp();if(!CMP.length)home();return}
+  if(e.target.closest('[data-back]'))home();
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeP();if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.brand){e.preventDefault();e.target.click()}});
+addEventListener('hashchange',show);addEventListener('popstate',show);
+fetch('models.json').then(r=>r.json()).then(d=>{M=d;M.forEach(m=>byC[m.c]=m);drawHome();show()});
+}
+</script>
+<script>(()=>{const t=document.querySelector('.top');const f=()=>document.documentElement.style.setProperty('--hh',t.offsetHeight+'px');f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(t)})();</script>
+<div id="cbar" hidden><b id="cbn"></b><button id="cgo">Сравнить</button><button class="x" id="cx" aria-label="Очистить сравнение">✕</button></div>
+</body>
+</html>

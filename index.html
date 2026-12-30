@@ -341,7 +341,7 @@ function drawCmp(){
    ['g','Двигатель и трансмиссия'],['Двигатель',(m,i)=>esc(sp(m,i,'eng'))],['Топливо',m=>esc(lst(m.fuel,FU))],['Мощность, л.с.',(m,i)=>esc(sp(m,i,'hp'))],['Крутящий момент, Нм',(m,i)=>esc(sp(m,i,'nm'))],['Коробка передач',(m,i)=>{const v=sp(m,i,'gb');return esc(v!=='—'?v:lst(m.kpp,KP))}],['Привод',(m,i)=>{const v=sp(m,i,'dr');return esc(v!=='—'?v:lst(m.drv,DR))}],
    ['g','Динамика и расход'],['Разгон 0–100 км/ч, с',(m,i)=>esc(sp(m,i,'acc'))],['Макс. скорость, км/ч',(m,i)=>esc(sp(m,i,'vmax'))],['Расход (смешанный), л/100 км',(m,i)=>esc(sp(m,i,'fc'))],['Топливный бак, л',(m,i)=>esc(sp(m,i,'tank'))],
    ['g','Размеры и масса'],['Длина × ширина × высота, мм',(m,i)=>esc(sp(m,i,'dim'))],['Колёсная база, мм',(m,i)=>esc(sp(m,i,'wb'))],['Клиренс, мм',(m,i)=>esc(sp(m,i,'cl'))],['Снаряжённая масса, кг',(m,i)=>esc(sp(m,i,'mass'))],['Багажник, л',(m,i)=>esc(sp(m,i,'trunk'))],['Прицеп с тормозами, кг',(m,i)=>esc(sp(m,i,'tow'))],
-   ['g','Оснащение комплектации'],...FEAT.map(([f,l])=>[l,(m,i)=>ce(m.eq&&m.eq[f]&&i>=0?m.eq[f][i]:(m.eq?'—':'н/д'))])];
+   ...(L.some(([k,m])=>m.eq)?[['g','Оснащение комплектации'],...FEAT.map(([f,l])=>[l,(m,i)=>ce(m.eq&&m.eq[f]&&i>=0?m.eq[f][i]:'—')])]:[])];
   const can=L.length<4,n=L.length+(can?1:0);
   const opts=ORDER.map(b=>`<optgroup label="${b}">`+M.filter(m=>m.b===b&&!CMP.includes(m.c)).map(m=>`<option value="${esc(m.c)}">${esc(m.n)}</option>`).join('')+'</optgroup>').join('');
   const addCol=can?`<td class="addc"><div class="addm"><span>+ Добавить модель</span><button class="pkb" data-pick>Выбрать из плиток</button><select id="addSel" aria-label="Или выбрать из списка"><option value="">или из списка…</option>${opts}</select></div></td>`:'';
@@ -434,7 +434,7 @@ document.addEventListener('click',e=>{
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeP();if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.tc){e.preventDefault();togCmp(e.target.dataset.tc);return}if(e.key==='Escape'){const p=document.getElementById('pick');if(p&&!p.hidden)closePick()}if((e.key==='Enter'||e.key===' ')&&e.target.id==='lp'){e.preventDefault();e.target.click()}if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.brand){e.preventDefault();e.target.click()}});
 addEventListener('hashchange',show);addEventListener('popstate',show);
-fetch('models.json').then(r=>r.json()).then(d=>{M=d;M.forEach(m=>byC[m.c]=m);drawHome();show()});
+fetch('models.json?v=20261230b',{cache:'no-cache'}).then(r=>r.json()).then(d=>{M=d;M.forEach(m=>byC[m.c]=m);drawHome();show()});
 }
 </script>
 <script>(()=>{const t=document.querySelector('.top');const f=()=>document.documentElement.style.setProperty('--hh',t.offsetHeight+'px');f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(t)})();</script>

@@ -289,7 +289,7 @@ function closeP(){if(wide())return;ov.hidden=true;document.body.style.overflow='
 let last='';
 const PUB='https://claude.ai/artifact/Sep86WFYVjuPoXP9Ryq6Hv';
 const OWN=/crystal-auto\.kz$|github\.io$|netlify\.app$/.test(location.hostname);
-const linkTo=h=>(OWN?location.origin+location.pathname:PUB)+(h?'#'+h:'');
+const linkTo=(h,src)=>(OWN?location.origin+location.pathname:PUB)+(src?'?utm_source='+src+'&utm_medium=share':'')+(h?'#'+h:'');
 let CMP=[];try{CMP=JSON.parse(localStorage.getItem('cmp')||'[]')}catch(e){}
 const saveCmp=()=>{try{localStorage.setItem('cmp',JSON.stringify(CMP))}catch(e){}drawHome();drawBar()};
 const getM=k=>{const [c,a]=k.split('~'),m0=byC[c];return m0?(a&&m0.alt&&m0.alt[a]?{...m0,...m0.alt[a]}:m0):null};
@@ -348,8 +348,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#x')||e.target.closest('#apply')||(e.target===ov&&!wide())){closeP();return}
   if(e.target.closest('#reset')||e.target.closest('#reset2')){resetAll();return}
   if(e.target.closest('#lp')){resetAll();if(location.hash){last='';home()}scrollTo(0,0);return}
-  if(e.target.closest('#shWa')){const m=getM(curKey);const txt=`${m.b} ${m.n} — ${mln(m.pr)}. Прайс, фото и комплектации: ${linkTo(curKey)}\nЕвгений Тюнин, Кристалл-Авто, +7 700 799 75 29`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
-  if(e.target.closest('#shCp')){const u=linkTo(curKey),box=document.getElementById('cpy');const ok=()=>{box.textContent='Ссылка скопирована: '+u;box.className='cpy show'};const fail=()=>{box.innerHTML='Скопируйте ссылку: <input readonly>';const i=box.querySelector('input');i.value=u;box.className='cpy show';i.focus();i.select()};try{navigator.clipboard.writeText(u).then(ok,fail)}catch(err){fail()}return}
+  if(e.target.closest('#shWa')){const m=getM(curKey);const txt=`${m.b} ${m.n} — ${mln(m.pr)}. Прайс, фото и комплектации: ${linkTo(curKey,'whatsapp')}\nЕвгений Тюнин, Кристалл-Авто, +7 700 799 75 29`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
+  if(e.target.closest('#shCp')){const u=linkTo(curKey,'link'),box=document.getElementById('cpy');const ok=()=>{box.textContent='Ссылка скопирована: '+u;box.className='cpy show'};const fail=()=>{box.innerHTML='Скопируйте ссылку: <input readonly>';const i=box.querySelector('input');i.value=u;box.className='cpy show';i.focus();i.select()};try{navigator.clipboard.writeText(u).then(ok,fail)}catch(err){fail()}return}
   if(e.target.closest('#shCmp')){const i=CMP.indexOf(curKey);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=4)CMP.shift();CMP.push(curKey)}saveCmp();const on=CMP.includes(curKey),b=document.getElementById('shCmp');b.textContent=on?'✓ В сравнении':'+ К сравнению';b.classList.toggle('on',on);return}
   if(e.target.closest('#cgo')){location.hash='cmp';return}
   if(e.target.closest('#cx')){CMP=[];saveCmp();drawHome();return}

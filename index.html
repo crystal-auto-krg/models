@@ -243,6 +243,16 @@ body.cm .top .hb{display:inline-flex;align-items:center}
 #pick .pft{position:sticky;bottom:-16px;background:#fff;padding:12px 0 2px;text-align:right}#pick .pgo{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:700 15px Arial,sans-serif;cursor:pointer}
 body.noscroll{overflow:hidden}
 @media(max-width:720px){#pick{padding:0}#pick .pan{border-radius:0;min-height:100%}#pick .pg2{grid-template-columns:repeat(2,1fr)}#pick .ptl{height:96px}.tog .lg{width:100%;margin:2px 0 0}}
+
+/* compact compare table */
+.ct th,.ct td{padding:5px 10px;font-size:14px;line-height:1.3}
+.ct th{font-size:12px;font-weight:600;line-height:1.25}
+.ct tbody tr:not(.gr):hover td,.ct tbody tr:not(.gr):hover th{background:#eef3fb}
+.ct tr.df td{background:#fffbf2}
+.ct tbody td.addc{background:transparent;border-bottom-color:transparent}
+.ct tr.gr th{padding:14px 10px 5px;font-size:11.5px}
+.ct .pr{font-size:16px}
+@media(max-width:720px){.ct th,.ct td{padding:5px 5px;font-size:12.5px}.ct th{font-size:11px}}
 </style>
 <section id="model" aria-live="polite">
   <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>

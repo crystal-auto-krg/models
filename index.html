@@ -259,6 +259,69 @@ body.noscroll{overflow:hidden}
 .top .lp:hover{background:#12294a!important}
 .top .tag{color:#aab6c8!important}
 @media(max-width:720px){.top .lp{padding:0 14px 0 16px!important;border-right:0!important}}
+
+/* compare v2 */
+@media(min-width:1100px){body.cm #lay{grid-template-columns:minmax(0,1fr)}body.cm #pan{display:none}}
+#cmpv{max-width:1240px}#cmpv h1{text-align:center}.tog{justify-content:center}
+.cst{position:fixed;left:50%;transform:translate(-50%,-110%);top:var(--hh,84px);width:min(1200px,calc(100vw - 40px));z-index:4;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 10px 24px rgba(11,31,58,.14);display:grid;grid-template-columns:150px repeat(var(--n),minmax(0,1fr));align-items:center;padding:8px 0;transition:transform .2s;visibility:hidden}
+.cst.on{transform:translate(-50%,0);visibility:visible}
+.cstl{padding:0 12px;font:800 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.csc{display:flex;gap:8px;align-items:center;padding:0 10px;min-width:0}.csc img{width:64px;height:40px;object-fit:cover;border-radius:7px;flex:none}
+.csx{min-width:0;display:flex;flex-direction:column;gap:2px}.csx b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.csx small{font-size:12px;color:var(--mut)}
+.csx select{max-width:100%;padding:3px 6px;border:1.5px solid var(--navy);border-radius:8px;font:600 12px Arial,sans-serif;color:var(--navy);background:#fff}
+.csp{font-weight:800;font-size:13px}.csa button{border:1.5px dashed #9aa8bb;background:#fff;color:var(--navy);border-radius:999px;padding:7px 12px;font:700 13px Arial,sans-serif;cursor:pointer}
+.ct td.chg{animation:chg 1.6s ease-out}@keyframes chg{0%{background:#cfe6ff}100%{background:inherit}}
+@media(max-width:720px){.cst{width:100vw;border-radius:0;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-left:0;border-right:0}.cstl{display:none}.csc{flex-direction:column;align-items:stretch;padding:0 4px;gap:4px}.csc img{width:100%;height:34px}.csx b{font-size:12px}.csp{font-size:11px}.csx select{font-size:11px;padding:2px}.csa{display:none}}
+
+/* one-line labels */
+.ct tr.lr{display:none}
+.ct tbody th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct th{width:200px}.cst{grid-template-columns:200px repeat(var(--n),minmax(0,1fr))}
+.tog .madd{display:none}
+@media(max-width:720px){
+ .ctw{margin:0;padding:0;overflow:visible}
+ .ct,.ct.n3,.ct.n4,.ct.n5{min-width:0}
+ .ct tr>th:first-child:not([colspan]){display:none}
+ .ct td.addc,.ct th.addc{display:none}
+ .ct tr.lr{display:table-row}
+ .ct tr.lr th{position:static;padding:7px 4px 0;border-bottom:0;font-size:11.5px;color:var(--mut);background:none;width:auto}
+ .ct tr.lr + tr td{padding-top:1px}
+ .ct tr.lr.df th{background:#fffbf2}
+ .ct td{padding:2px 4px 7px;font-size:12.5px;overflow-wrap:anywhere}
+ .ct thead td{padding:4px}
+ .ct thead .act button{padding:5px 8px;font-size:11px}
+ .ct td .trs select{font-size:11px;padding:5px 4px}
+ .ct tr.gr th{padding:12px 4px 4px}
+ .tog .madd{display:inline-block;border-style:dashed}
+ .cst{grid-template-columns:repeat(var(--m),minmax(0,1fr))!important}
+}
+
+.ct .rmx{display:none}
+@media(max-width:720px){
+ .ct,.ct.n3,.ct.n4,.ct.n5{table-layout:auto}
+ .ct thead td:not(.addc),.ct tbody td:not(.addc){width:calc(100% / var(--m))}
+ .ct td,.ct th{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+ .ct thead b{font-size:13px;line-height:1.2}
+ .ct thead small{font-size:10px}
+ .ct td .trs{margin:5px 0 4px}.ct td .trs span{display:none}
+ .ct td .trs select{width:100%}
+ .ct .act{flex-wrap:nowrap;gap:4px;margin-top:4px}.ct .act button.o{flex:1;padding:5px 4px}.ct .act button{padding:5px 7px}
+ .ct .rmt{display:none}.ct .rmx{display:inline}
+ .ct .pr{font-size:12px}
+ .ct td .trs select,.ct thead img,.ct .act{max-width:calc((100vw - 48px) / var(--m))}
+ .ct td{max-width:calc((100vw - 40px) / var(--m))}.ct .pr s{font-size:10px}
+ .tog{gap:6px}.tog button{padding:7px 11px;font-size:12px}
+}
+
+@media(max-width:720px){
+ .ct td,.ct th{overflow-wrap:break-word}
+ .ct .act button.o{font-size:10.5px;padding:5px 2px;letter-spacing:-.2px}
+ .csx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+ .csc{justify-content:flex-start}
+}
+
+.ct thead img{aspect-ratio:16/10;height:auto;max-height:170px;object-fit:cover}
+.ct.n2 thead td:not(.addc){max-width:420px}
 </style>
 <section id="model" aria-live="polite">
   <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>
@@ -345,7 +408,7 @@ const FU={b:'Бензин',d:'Дизель',h:'Гибрид',g:'Газ / бен�
 const lst=(a,M)=>a&&a.length?a.map(x=>M?M[x]||x:x).join(', '):'—';
 let TRS={},ONLYD=false;try{TRS=JSON.parse(localStorage.getItem('trs')||'{}')}catch(e){}
 const saveTrs=()=>{try{localStorage.setItem('trs',JSON.stringify(TRS))}catch(e){}};
-const FEAT=[['wheels','Колёсные диски'],['led','Светодиодные фары'],['pano','Панорамная крыша / люк'],['seat','Отделка сидений'],['eseat','Электрорегулировка сиденья водителя'],['mem','Память положения сиденья'],['heatF','Подогрев передних сидений'],['vent','Вентиляция передних сидений'],['heatR','Подогрев задних сидений'],['heatW','Подогрев руля'],['clim','Климат-контроль'],['keyless','Бесключевой доступ, запуск кнопкой'],['trunk','Электропривод багажника'],['wcharge','Беспроводная зарядка'],['screen','Экран мультимедиа'],['carplay','Apple CarPlay / Android Auto'],['hud','Проекционный дисплей'],['cam','Камеры'],['pdc','Датчики парковки'],['cruise','Круиз-контроль'],['acc','Адаптивный круиз-контроль'],['lka','Удержание в полосе'],['bsd','Контроль слепых зон'],['aeb','Автоматическое экстренное торможение'],['bags','Подушки безопасности'],['epb','Электронный стояночный тормоз'],['amb','Контурная подсветка салона'],['audio','Аудиосистема'],['hbeam','Автоматический дальний свет'],['autopark','Автопарковка'],['off','Внедорожное оснащение']];
+const FEAT=[['wheels','Колёсные диски'],['led','Светодиодные фары'],['pano','Панорамная крыша / люк'],['seat','Отделка сидений'],['eseat','Электросиденье водителя'],['mem','Память сиденья'],['heatF','Подогрев передних сидений'],['vent','Вентиляция сидений'],['heatR','Подогрев задних сидений'],['heatW','Подогрев руля'],['clim','Климат-контроль'],['keyless','Бесключевой доступ'],['trunk','Электропривод багажника'],['wcharge','Беспроводная зарядка'],['screen','Экран мультимедиа'],['carplay','CarPlay / Android Auto'],['hud','Проекционный дисплей'],['cam','Камеры'],['pdc','Датчики парковки'],['cruise','Круиз-контроль'],['acc','Адаптивный круиз'],['lka','Удержание в полосе'],['bsd','Контроль слепых зон'],['aeb','Экстренное торможение'],['bags','Подушки безопасности'],['epb','Электроручник'],['amb','Контурная подсветка'],['audio','Аудиосистема'],['hbeam','Авто дальний свет'],['autopark','Автопарковка'],['off','Внедорожное оснащение']];
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';
 const trIdx=(k,m)=>{if(!m.tr)return -1;if(TRS[k]!=null&&m.tr[TRS[k]])return TRS[k];const a=k.split('~')[1];return a==='part'?1:0};
 function drawCmp(){
@@ -355,25 +418,30 @@ function drawCmp(){
   const ce=v=>v==='●'?'<span class="y">●</span>':v==='—'?'<span class="n">—</span>':esc(v);
   const rows=[['g','Основное'],['Цена',(m,i)=>{const t=T(m,i);return t?`<span class="pr">${t.op?`<s>${fmt(t.op)}</s>`:''}${fmt(t.p)}</span>`:`<span class="pr">${esc(mln(m.pr))}</span>`},(m,i)=>{const t=T(m,i);return t?t.p:m.pr}],['Кузов',(m)=>esc(m.ty)],['Мест',m=>esc(lst(m.seats))],['Конструкция',m=>m.frame===true?'Рамная':m.frame===false?'Несущий кузов':'—'],
    ['g','Двигатель и трансмиссия'],['Двигатель',(m,i)=>esc(sp(m,i,'eng'))],['Топливо',m=>esc(lst(m.fuel,FU))],['Мощность, л.с.',(m,i)=>esc(sp(m,i,'hp'))],['Крутящий момент, Нм',(m,i)=>esc(sp(m,i,'nm'))],['Коробка передач',(m,i)=>{const v=sp(m,i,'gb');return esc(v!=='—'?v:lst(m.kpp,KP))}],['Привод',(m,i)=>{const v=sp(m,i,'dr');return esc(v!=='—'?v:lst(m.drv,DR))}],
-   ['g','Динамика и расход'],['Разгон 0–100 км/ч, с',(m,i)=>esc(sp(m,i,'acc'))],['Макс. скорость, км/ч',(m,i)=>esc(sp(m,i,'vmax'))],['Расход (смешанный), л/100 км',(m,i)=>esc(sp(m,i,'fc'))],['Топливный бак, л',(m,i)=>esc(sp(m,i,'tank'))],
-   ['g','Размеры и масса'],['Длина × ширина × высота, мм',(m,i)=>esc(sp(m,i,'dim'))],['Колёсная база, мм',(m,i)=>esc(sp(m,i,'wb'))],['Клиренс, мм',(m,i)=>esc(sp(m,i,'cl'))],['Снаряжённая масса, кг',(m,i)=>esc(sp(m,i,'mass'))],['Багажник, л',(m,i)=>esc(sp(m,i,'trunk'))],['Прицеп с тормозами, кг',(m,i)=>esc(sp(m,i,'tow'))],
+   ['g','Динамика и расход'],['Разгон 0–100 км/ч, с',(m,i)=>esc(sp(m,i,'acc'))],['Макс. скорость, км/ч',(m,i)=>esc(sp(m,i,'vmax'))],['Расход смешанный, л/100 км',(m,i)=>esc(sp(m,i,'fc'))],['Топливный бак, л',(m,i)=>esc(sp(m,i,'tank'))],
+   ['g','Размеры и масса'],['Габариты Д×Ш×В, мм',(m,i)=>esc(sp(m,i,'dim'))],['Колёсная база, мм',(m,i)=>esc(sp(m,i,'wb'))],['Клиренс, мм',(m,i)=>esc(sp(m,i,'cl'))],['Снаряжённая масса, кг',(m,i)=>esc(sp(m,i,'mass'))],['Багажник, л',(m,i)=>esc(sp(m,i,'trunk'))],['Прицеп с тормозами, кг',(m,i)=>esc(sp(m,i,'tow'))],
    ...(L.some(([k,m])=>m.eq)?[['g','Оснащение комплектации'],...FEAT.map(([f,l])=>[l,(m,i)=>ce(m.eq&&m.eq[f]&&i>=0?m.eq[f][i]:'—')])]:[])];
   const can=L.length<4,n=L.length+(can?1:0);
   const opts=ORDER.map(b=>`<optgroup label="${b}">`+M.filter(m=>m.b===b&&!CMP.includes(m.c)).map(m=>`<option value="${esc(m.c)}">${esc(m.n)}</option>`).join('')+'</optgroup>').join('');
   const addCol=can?`<td class="addc"><div class="addm"><span>+ Добавить модель</span><button class="pkb" data-pick>Выбрать из плиток</button><select id="addSel" aria-label="Или выбрать из списка"><option value="">или из списка…</option>${opts}</select></div></td>`:'';
-  const head=L.map(([k,m,i])=>`<td><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b>${m.tr?`<label class="trs"><span>Комплектация</span><select data-trs="${esc(k)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select></label>`:''}<div class="act"><button class="o" data-open="${esc(k)}">Открыть</button><button data-rm="${esc(k)}">Убрать</button></div></td>`).join('');
+  const head=L.map(([k,m,i])=>`<td><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b>${m.tr?`<label class="trs"><span>Комплектация</span><select data-trs="${esc(k)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select></label>`:''}<div class="act"><button class="o" data-open="${esc(k)}">Открыть</button><button data-rm="${esc(k)}" aria-label="Убрать ${esc(m.n)}"><span class="rmt">Убрать</span><span class="rmx">✕</span></button></div></td>`).join('');
   let body='',grp='';
   for(const r of rows){
     if(r[0]==='g'){grp=`<tr class="gr"><th colspan="${n+1}">${r[1]}</th></tr>`;body+=grp;continue}
     const vals=L.map(([k,m,i])=>r[1](m,i)),raw=L.map(([k,m,i])=>(r[2]?r[2](m,i):r[1](m,i)));
     const diff=L.length>1&&raw.some(v=>String(v)!==String(raw[0]));
     if(ONLYD&&L.length>1&&!diff)continue;
-    body+=`<tr${diff?' class="df"':''}><th>${r[0]}</th>${vals.map(v=>`<td>${v}</td>`).join('')}${can?'<td class="addc"></td>':''}</tr>`;
+    body+=`<tr class="lr${diff?' df':''}"><th colspan="${n}"><span>${r[0]}</span></th></tr><tr${diff?' class="df"':''}><th>${r[0]}</th>${vals.map(v=>`<td>${v}</td>`).join('')}${can?'<td class="addc"></td>':''}</tr>`;
   }
   if(ONLYD)body=body.replace(/<tr class="gr"><th colspan="\d+">[^<]*<\/th><\/tr>(?=<tr class="gr"|$)/g,'');
-  document.getElementById('ctw').innerHTML=(L.length>1?`<div class="tog"><button data-od="0" class="${ONLYD?'':'on'}">Все характеристики</button><button data-od="1" class="${ONLYD?'on':''}">Только различия</button><span class="lg"><span class="y">●</span> есть &nbsp; <span class="n">—</span> нет или не указано в прайсе</span></div>`:'')+`<table class="ct n${n}"><thead><tr><th></th>${head}${addCol}</tr></thead><tbody>${L.length?body:''}</tbody></table>`+(L.length?'':'<p>Выберите модели для сравнения: до 4 моделей.</p>');
+  const prev=window._cmpVals||{};
+  const stick=L.length?`<div class="cst" id="cst" aria-hidden="false"><div class="cstl">Сравнение</div>${L.map(([k,m,i])=>{const t=i>=0?m.tr[i]:null;return `<div class="csc"><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><div class="csx"><b>${esc(m.n)}</b>${m.tr&&m.tr.length>1?`<select data-trs="${esc(k)}" aria-label="Комплектация ${esc(m.n)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select>`:`<small>${esc(t?(t.n==='—'?t.s:t.n+' · '+t.s):m.ty)}</small>`}<span class="csp">${t?fmt(t.p):esc(mln(m.pr))}</span></div></div>`}).join('')}${can?'<div class="csc csa"><button data-pick>+ Добавить</button></div>':''}</div>`:'';
+  document.getElementById('ctw').innerHTML=stick+(L.length>1?`<div class="tog"><button data-od="0" class="${ONLYD?'':'on'}">Все характеристики</button><button data-od="1" class="${ONLYD?'on':''}">Только различия</button>${can?'<button class="madd" data-pick>+ Добавить</button>':''}<span class="lg"><span class="y">●</span> есть &nbsp; <span class="n">—</span> нет или не указано в прайсе</span></div>`:'')+`<table class="ct n${n}" style="--m:${L.length}"><thead><tr><th></th>${head}${addCol}</tr></thead><tbody>${L.length?body:''}</tbody></table>`+(L.length?'':'<p>Выберите модели для сравнения: до 4 моделей.</p>');
+  const cst=document.getElementById('cst');if(cst){cst.style.setProperty('--n',n);cst.style.setProperty('--m',L.length);const th=document.querySelector('.ct thead');if(window._io)window._io.disconnect();window._io=new IntersectionObserver(([e])=>cst.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0),{rootMargin:'-'+(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||84)+'px 0px 0px 0px'});window._io.observe(th)}
+  // flash changed cells
+  const cur={};document.querySelectorAll('.ct tbody tr:not(.gr):not(.lr)').forEach(tr=>{const h=tr.querySelector('th').textContent;[...tr.querySelectorAll('td:not(.addc)')].forEach((td,ci)=>{const key=h+'|'+(L[ci]||[])[0];cur[key]=td.innerHTML;if(window._flashCol===L[ci]?.[0]&&prev[key]!==undefined&&prev[key]!==td.innerHTML)td.classList.add('chg')})});window._cmpVals=cur;window._flashCol=null;
   const se=document.getElementById('addSel');if(se)se.addEventListener('change',()=>{if(se.value){CMP.push(se.value);saveCmp();drawCmp()}});
-  document.querySelectorAll('[data-trs]').forEach(x=>x.addEventListener('change',()=>{TRS[x.dataset.trs]=+x.value;saveTrs();drawCmp()}));
+  document.querySelectorAll('[data-trs]').forEach(x=>x.addEventListener('change',()=>{TRS[x.dataset.trs]=+x.value;saveTrs();window._flashCol=x.dataset.trs;const y=scrollY;drawCmp();scrollTo(0,y)}));
 }
 function drawPick(){
   const p=document.getElementById('pick');if(!p)return;

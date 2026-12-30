@@ -212,10 +212,31 @@ body.cm .top .hb{display:inline-flex;align-items:center}
 @media(max-width:560px){.kp b{font-size:20px}.mgr .ph{text-align:left}}
 @media(max-width:720px){.ct{min-width:0}.ct td{overflow-wrap:anywhere;hyphens:auto}.ct th{width:70px;font-size:11px}.ct th,.ct td{padding:8px 5px;font-size:13px}.ct thead b{font-size:15px}.ct .pr{font-size:14px}.ct .kk span{font-size:11px;padding:3px 6px}.ct .act button{padding:5px 9px;font-size:12px}}
 .ct tr.gr th{padding:16px 12px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);font-weight:800;border-bottom:2px solid var(--navy);background:none}
-.ct td.addc{background:#f7f9fb}.addm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:170px;border:2px dashed #c9d1dc;border-radius:12px;padding:12px;cursor:pointer;text-align:center;color:var(--navy);font-weight:700}
-.addm select{width:100%;max-width:220px;padding:8px;border:1px solid #c9d1dc;border-radius:8px;font:14px Arial,sans-serif;background:#fff;color:var(--navy)}
+.ct td.addc{background:#f7f9fb}.addm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:170px;border:2px dashed #c9d1dc;border-radius:12px;padding:12px;text-align:center;color:var(--navy);font-weight:700}
+.addm select{width:100%;max-width:220px;padding:6px;font-size:12px!important;border:1px solid #c9d1dc;border-radius:8px;font:14px Arial,sans-serif;background:#fff;color:var(--navy)}
 .ct.n5{min-width:900px}
 @media(max-width:720px){.ctw{margin:0 -20px;padding:0 20px}.ct.n3,.ct.n4,.ct.n5{min-width:560px}.ct th{position:sticky;left:0;background:#fff;z-index:1}.ct tr.gr th{position:static}.addm{min-height:120px;font-size:12px}}
+.ct td .trs{display:block;margin:8px 0 2px}.ct td .trs span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.ct td .trs select{width:100%;padding:7px 8px;border:1.5px solid var(--navy);border-radius:10px;font:600 13px Arial,sans-serif;color:var(--navy);background:#fff}
+.ct .pr s{display:block;color:#9aa3af;font-weight:400;font-size:12px}
+.ct .y{color:#1f8a4c;font-weight:800}.ct .n,.tog .n{color:#b9c0ca}.tog .y{color:#1f8a4c;font-weight:800}
+.ct tr.df td{background:#fffaf0}
+.tog{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.tog button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:700 13px Arial,sans-serif;cursor:pointer}.tog button.on{background:var(--navy);color:#fff}.tog .lg{font-size:13px;color:var(--mut);margin-left:6px}
+.pkb{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:700 13px Arial,sans-serif;cursor:pointer}
+#pick{position:fixed;inset:0;z-index:50;background:rgba(11,31,58,.55);display:flex;justify-content:center;align-items:flex-start;padding:24px 12px;overflow:auto}#pick[hidden]{display:none}
+#pick .pan{background:#fff;border-radius:16px;width:min(1040px,100%);padding:18px 22px 16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#pick .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#pick h2{margin:0;font-size:22px}#pick .pcnt{font-size:13px;color:var(--mut);margin-top:3px}
+#pick .px{border:0;background:#f1f3f6;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
+#pick .pch{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}#pick .pch button{border:1px solid #d5dbe3;background:#fff;border-radius:999px;padding:6px 12px;font:600 13px Arial,sans-serif;cursor:pointer;color:var(--navy)}#pick .pch button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#pick .pgt{font:800 12px Arial,sans-serif;letter-spacing:.06em;margin:12px 0 6px;color:var(--navy)}
+#pick .pg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+#pick .ptl{position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;height:112px;cursor:pointer;background:#dfe4ea}#pick .ptl img{width:100%;height:100%;object-fit:cover;display:block}
+#pick .ptl i{position:absolute;left:9px;bottom:7px;color:#fff;font:700 14px Arial,sans-serif;font-style:normal;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+#pick .ptl u{position:absolute;right:7px;top:7px;background:#fff;color:var(--navy);border-radius:999px;padding:4px 9px;font:700 12px Arial,sans-serif;text-decoration:none}
+#pick .ptl.in{outline:3px solid #1f8a4c;outline-offset:-3px}#pick .ptl.in u{background:#1f8a4c;color:#fff}
+#pick .pft{position:sticky;bottom:-16px;background:#fff;padding:12px 0 2px;text-align:right}#pick .pgo{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:700 15px Arial,sans-serif;cursor:pointer}
+body.noscroll{overflow:hidden}
+@media(max-width:720px){#pick{padding:0}#pick .pan{border-radius:0;min-height:100%}#pick .pg2{grid-template-columns:repeat(2,1fr)}#pick .ptl{height:96px}.tog .lg{width:100%;margin:2px 0 0}}
 </style>
 <section id="model" aria-live="polite">
   <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>
@@ -296,20 +317,57 @@ const getM=k=>{const [c,a]=k.split('~'),m0=byC[c];return m0?(a&&m0.alt&&m0.alt[a
 function drawBar(){const b=document.getElementById('cbar');const L=CMP.map(getM).filter(Boolean);b.hidden=!L.length||document.body.classList.contains('cm');document.getElementById('cbn').textContent='Сравнение: '+L.map(m=>m.n).join(', ');document.getElementById('cgo').textContent='Сравнить ('+L.length+')';}
 const FU={b:'Бензин',d:'Дизель',h:'Гибрид',g:'Газ / бензин'},KP={auto:'Автомат',robot:'Робот',manual:'Механика',hyb:'Гибридная'},DR={front:'Передний',part:'Подключаемый полный (Part-Time)',tod:'Автоматический полный (TOD)',awd:'Полный (муфта)',r:'4×2','4wd':'Полный'};
 const lst=(a,M)=>a&&a.length?a.map(x=>M?M[x]||x:x).join(', '):'—';
+let TRS={},ONLYD=false;try{TRS=JSON.parse(localStorage.getItem('trs')||'{}')}catch(e){}
+const saveTrs=()=>{try{localStorage.setItem('trs',JSON.stringify(TRS))}catch(e){}};
+const FEAT=[['wheels','Колёсные диски'],['led','Светодиодные фары'],['pano','Панорамная крыша / люк'],['seat','Отделка сидений'],['eseat','Электрорегулировка сиденья водителя'],['mem','Память положения сиденья'],['heatF','Подогрев передних сидений'],['vent','Вентиляция передних сидений'],['heatR','Подогрев задних сидений'],['heatW','Подогрев руля'],['clim','Климат-контроль'],['keyless','Бесключевой доступ, запуск кнопкой'],['trunk','Электропривод багажника'],['wcharge','Беспроводная зарядка'],['screen','Экран мультимедиа'],['carplay','Apple CarPlay / Android Auto'],['hud','Проекционный дисплей'],['cam','Камеры'],['pdc','Датчики парковки'],['cruise','Круиз-контроль'],['acc','Адаптивный круиз-контроль'],['lka','Удержание в полосе'],['bsd','Контроль слепых зон'],['aeb','Автоматическое экстренное торможение'],['bags','Подушки безопасности'],['epb','Электронный стояночный тормоз'],['amb','Контурная подсветка салона'],['audio','Аудиосистема'],['hbeam','Автоматический дальний свет'],['autopark','Автопарковка'],['off','Внедорожное оснащение']];
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';
+const trIdx=(k,m)=>{if(!m.tr)return -1;if(TRS[k]!=null&&m.tr[TRS[k]])return TRS[k];const a=k.split('~')[1];return a==='part'?1:0};
 function drawCmp(){
-  const L=CMP.map(k=>[k,getM(k)]).filter(x=>x[1]);
-  const sp=(m,f)=>esc((m.sp&&m.sp[f])||'—');
-  const rows=[['g','Основное'],['Цена',m=>`<span class="pr">${esc(mln(m.pr))}</span>`],['Кузов',m=>esc(m.ty)],['Мест',m=>esc(lst(m.seats))],['Конструкция',m=>m.frame===true?'Рамная':m.frame===false?'Несущий кузов':'—'],
-   ['g','Двигатель и трансмиссия'],['Двигатель',m=>sp(m,'eng')],['Топливо',m=>esc(lst(m.fuel,FU))],['Мощность, л.с.',m=>sp(m,'hp')],['Крутящий момент, Нм',m=>sp(m,'nm')],['Коробка передач',m=>m.sp&&m.sp.gb?sp(m,'gb'):esc(lst(m.kpp,KP))],['Привод',m=>m.sp&&m.sp.dr&&m.sp.dr!=='—'?sp(m,'dr'):esc(lst(m.drv,DR))],
-   ['g','Динамика и расход'],['Разгон 0–100 км/ч, с',m=>sp(m,'acc')],['Макс. скорость, км/ч',m=>sp(m,'vmax')],['Расход (смешанный), л/100 км',m=>sp(m,'fc')],['Топливный бак, л',m=>sp(m,'tank')],
-   ['g','Размеры и масса'],['Длина × ширина × высота, мм',m=>sp(m,'dim')],['Колёсная база, мм',m=>sp(m,'wb')],['Клиренс, мм',m=>sp(m,'cl')],['Снаряжённая масса, кг',m=>sp(m,'mass')],['Багажник, л',m=>sp(m,'trunk')],['Прицеп с тормозами, кг',m=>sp(m,'tow')]];
-  const can=L.length<4;
+  const L=CMP.map(k=>{const m=getM(k);return m?[k,m,trIdx(k,m)]:null}).filter(Boolean);
+  const T=(m,i)=>i>=0?m.tr[i]:null;
+  const sp=(m,i,f)=>{const t=T(m,i);const v=(t&&t.o&&t.o[f])||(m.sp&&m.sp[f]);return v||'—'};
+  const ce=v=>v==='●'?'<span class="y">●</span>':v==='—'?'<span class="n">—</span>':esc(v);
+  const rows=[['g','Основное'],['Цена',(m,i)=>{const t=T(m,i);return t?`<span class="pr">${t.op?`<s>${fmt(t.op)}</s>`:''}${fmt(t.p)}</span>`:`<span class="pr">${esc(mln(m.pr))}</span>`},(m,i)=>{const t=T(m,i);return t?t.p:m.pr}],['Кузов',(m)=>esc(m.ty)],['Мест',m=>esc(lst(m.seats))],['Конструкция',m=>m.frame===true?'Рамная':m.frame===false?'Несущий кузов':'—'],
+   ['g','Двигатель и трансмиссия'],['Двигатель',(m,i)=>esc(sp(m,i,'eng'))],['Топливо',m=>esc(lst(m.fuel,FU))],['Мощность, л.с.',(m,i)=>esc(sp(m,i,'hp'))],['Крутящий момент, Нм',(m,i)=>esc(sp(m,i,'nm'))],['Коробка передач',(m,i)=>{const v=sp(m,i,'gb');return esc(v!=='—'?v:lst(m.kpp,KP))}],['Привод',(m,i)=>{const v=sp(m,i,'dr');return esc(v!=='—'?v:lst(m.drv,DR))}],
+   ['g','Динамика и расход'],['Разгон 0–100 км/ч, с',(m,i)=>esc(sp(m,i,'acc'))],['Макс. скорость, км/ч',(m,i)=>esc(sp(m,i,'vmax'))],['Расход (смешанный), л/100 км',(m,i)=>esc(sp(m,i,'fc'))],['Топливный бак, л',(m,i)=>esc(sp(m,i,'tank'))],
+   ['g','Размеры и масса'],['Длина × ширина × высота, мм',(m,i)=>esc(sp(m,i,'dim'))],['Колёсная база, мм',(m,i)=>esc(sp(m,i,'wb'))],['Клиренс, мм',(m,i)=>esc(sp(m,i,'cl'))],['Снаряжённая масса, кг',(m,i)=>esc(sp(m,i,'mass'))],['Багажник, л',(m,i)=>esc(sp(m,i,'trunk'))],['Прицеп с тормозами, кг',(m,i)=>esc(sp(m,i,'tow'))],
+   ['g','Оснащение комплектации'],...FEAT.map(([f,l])=>[l,(m,i)=>ce(m.eq&&m.eq[f]&&i>=0?m.eq[f][i]:(m.eq?'—':'н/д'))])];
+  const can=L.length<4,n=L.length+(can?1:0);
   const opts=ORDER.map(b=>`<optgroup label="${b}">`+M.filter(m=>m.b===b&&!CMP.includes(m.c)).map(m=>`<option value="${esc(m.c)}">${esc(m.n)}</option>`).join('')+'</optgroup>').join('');
-  const addCol=can?`<td class="addc"><label class="addm"><span>+ Добавить модель</span><select id="addSel" aria-label="Добавить модель к сравнению"><option value="">Выберите модель…</option>${opts}</select></label></td>`:'';
-  const n=L.length+(can?1:0);
-  document.getElementById('ctw').innerHTML=`<table class="ct n${n}"><thead><tr><th></th>${L.map(([k,m])=>`<td><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b><div class="act"><button class="o" data-open="${esc(k)}">Открыть</button><button data-rm="${esc(k)}">Убрать</button></div></td>`).join('')}${addCol}</tr></thead><tbody>${(L.length?rows:[]).map(([t,f])=>t==='g'?`<tr class="gr"><th colspan="${n+1}">${f}</th></tr>`:`<tr><th>${t}</th>${L.map(([k,m])=>`<td>${f(m)}</td>`).join('')}${can?'<td class="addc"></td>':''}</tr>`).join('')}</tbody></table>`+(L.length?'':'<p>Выберите модели для сравнения: до 4 моделей.</p>');
+  const addCol=can?`<td class="addc"><div class="addm"><span>+ Добавить модель</span><button class="pkb" data-pick>Выбрать из плиток</button><select id="addSel" aria-label="Или выбрать из списка"><option value="">или из списка…</option>${opts}</select></div></td>`:'';
+  const head=L.map(([k,m,i])=>`<td><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b>${m.tr?`<label class="trs"><span>Комплектация</span><select data-trs="${esc(k)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select></label>`:''}<div class="act"><button class="o" data-open="${esc(k)}">Открыть</button><button data-rm="${esc(k)}">Убрать</button></div></td>`).join('');
+  let body='',grp='';
+  for(const r of rows){
+    if(r[0]==='g'){grp=`<tr class="gr"><th colspan="${n+1}">${r[1]}</th></tr>`;body+=grp;continue}
+    const vals=L.map(([k,m,i])=>r[1](m,i)),raw=L.map(([k,m,i])=>(r[2]?r[2](m,i):r[1](m,i)));
+    const diff=L.length>1&&raw.some(v=>String(v)!==String(raw[0]));
+    if(ONLYD&&L.length>1&&!diff)continue;
+    body+=`<tr${diff?' class="df"':''}><th>${r[0]}</th>${vals.map(v=>`<td>${v}</td>`).join('')}${can?'<td class="addc"></td>':''}</tr>`;
+  }
+  if(ONLYD)body=body.replace(/<tr class="gr"><th colspan="\d+">[^<]*<\/th><\/tr>(?=<tr class="gr"|$)/g,'');
+  document.getElementById('ctw').innerHTML=(L.length>1?`<div class="tog"><button data-od="0" class="${ONLYD?'':'on'}">Все характеристики</button><button data-od="1" class="${ONLYD?'on':''}">Только различия</button><span class="lg"><span class="y">●</span> есть &nbsp; <span class="n">—</span> нет или не указано в прайсе</span></div>`:'')+`<table class="ct n${n}"><thead><tr><th></th>${head}${addCol}</tr></thead><tbody>${L.length?body:''}</tbody></table>`+(L.length?'':'<p>Выберите модели для сравнения: до 4 моделей.</p>');
   const se=document.getElementById('addSel');if(se)se.addEventListener('change',()=>{if(se.value){CMP.push(se.value);saveCmp();drawCmp()}});
+  document.querySelectorAll('[data-trs]').forEach(x=>x.addEventListener('change',()=>{TRS[x.dataset.trs]=+x.value;saveTrs();drawCmp()}));
 }
+function drawPick(){
+  const p=document.getElementById('pick');if(!p)return;
+  const f=p.dataset.f||'all';
+  const ok=m=>f==='all'||m.b===f||(m.bodies||[]).includes(f);
+  const cnt=CMP.length;
+  p.querySelector('.pcnt').textContent=`Выбрано ${cnt} из 4`+(cnt>=4?' · больше добавить нельзя, сначала уберите модель':'');
+  p.querySelector('.pgo').textContent=`Готово — сравнить (${cnt})`;
+  p.querySelectorAll('[data-pf]').forEach(b=>b.classList.toggle('on',b.dataset.pf===f));
+  p.querySelector('.pgrid').innerHTML=ORDER.map(b=>{const B=M.filter(m=>m.b===b&&ok(m));if(!B.length)return'';return `<div class="pgt">${b}</div><div class="pg2">`+B.map(m=>{const inC=CMP.some(k=>k.split('~')[0]===m.c);return `<button class="ptl${inC?' in':''}" data-pk="${esc(m.c)}"><img src="${esc('t/'+m.c+'.jpg')}" alt="" loading="lazy"><i>${esc(m.n)}</i><u>${inC?'✓ В сравнении':'+ Сравнить'}</u></button>`}).join('')+'</div>'}).join('');
+}
+function openPick(){
+  let p=document.getElementById('pick');
+  if(!p){p=document.createElement('div');p.id='pick';p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-label','Добавить модели к сравнению');
+    const ch=['all','HAVAL','CHANGAN','TANK','GWM','JAC','KIA','Кроссовер','Внедорожник','Пикап','Седан','Грузовик'];
+    p.innerHTML=`<div class="pan"><div class="ph"><div><h2>Добавить к сравнению</h2><div class="pcnt"></div></div><button class="px" data-pclose aria-label="Закрыть">✕</button></div><div class="pch">${ch.map(c=>`<button data-pf="${c}">${c==='all'?'Все':c}</button>`).join('')}</div><div class="pgrid"></div><div class="pft"><button class="pgo" data-pclose>Готово</button></div></div>`;
+    document.body.appendChild(p)}
+  p.hidden=false;document.body.classList.add('noscroll');drawPick();
+}
+function closePick(){const p=document.getElementById('pick');if(p)p.hidden=true;document.body.classList.remove('noscroll');drawCmp();drawBar()}
 let curKey='';
 function show(){
   document.body.classList.toggle('cm',location.hash==='#cmp');
@@ -351,13 +409,18 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#shWa')){const m=getM(curKey);const txt=`${m.b} ${m.n} — ${mln(m.pr)}. Прайс, фото и комплектации: ${linkTo(curKey,'whatsapp')}\nЕвгений Тюнин, Кристалл-Авто, +7 700 799 75 29`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
   if(e.target.closest('#shCp')){const u=linkTo(curKey,'link'),box=document.getElementById('cpy');const ok=()=>{box.textContent='Ссылка скопирована: '+u;box.className='cpy show'};const fail=()=>{box.innerHTML='Скопируйте ссылку: <input readonly>';const i=box.querySelector('input');i.value=u;box.className='cpy show';i.focus();i.select()};try{navigator.clipboard.writeText(u).then(ok,fail)}catch(err){fail()}return}
   if(e.target.closest('#shCmp')){const i=CMP.indexOf(curKey);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=4)CMP.shift();CMP.push(curKey)}saveCmp();const on=CMP.includes(curKey),b=document.getElementById('shCmp');b.textContent=on?'✓ В сравнении':'+ К сравнению';b.classList.toggle('on',on);return}
+  if(e.target.closest('[data-pick]')){openPick();return}
+  const pf=e.target.closest('[data-pf]');if(pf){document.getElementById('pick').dataset.f=pf.dataset.pf;drawPick();return}
+  const pk=e.target.closest('[data-pk]');if(pk){const c=pk.dataset.pk,i=CMP.findIndex(k=>k.split('~')[0]===c);if(i>=0){delete TRS[CMP[i]];CMP.splice(i,1)}else if(CMP.length<4)CMP.push(c);saveCmp();saveTrs();drawPick();return}
+  if(e.target.closest('[data-pclose]')||e.target.id==='pick'){closePick();return}
+  const od=e.target.closest('[data-od]');if(od){ONLYD=od.dataset.od==='1';drawCmp();return}
   if(e.target.closest('#cgo')){location.hash='cmp';return}
   if(e.target.closest('#cx')){CMP=[];saveCmp();drawHome();return}
   const op=e.target.closest('[data-open]');if(op){location.hash=op.dataset.open;return}
-  const rm=e.target.closest('[data-rm]');if(rm){CMP=CMP.filter(x=>x!==rm.dataset.rm);saveCmp();drawCmp();return}
+  const rm=e.target.closest('[data-rm]');if(rm){delete TRS[rm.dataset.rm];saveTrs();CMP=CMP.filter(x=>x!==rm.dataset.rm);saveCmp();drawCmp();return}
   if(e.target.closest('[data-back]'))home();
 });
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeP();if((e.key==='Enter'||e.key===' ')&&e.target.id==='lp'){e.preventDefault();e.target.click()}if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.brand){e.preventDefault();e.target.click()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeP();if(e.key==='Escape'){const p=document.getElementById('pick');if(p&&!p.hidden)closePick()}if((e.key==='Enter'||e.key===' ')&&e.target.id==='lp'){e.preventDefault();e.target.click()}if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.brand){e.preventDefault();e.target.click()}});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 fetch('models.json').then(r=>r.json()).then(d=>{M=d;M.forEach(m=>byC[m.c]=m);drawHome();show()});
 }

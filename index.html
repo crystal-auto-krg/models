@@ -16,6 +16,17 @@ a{color:inherit}
 :focus-visible{outline:3px solid #2a6bc4;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=116381973", "ym");
+ym(116381973, "init", {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/116381973" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -333,5 +344,12 @@ fetch('models.json').then(r=>r.json()).then(d=>{M=d;M.forEach(m=>byC[m.c]=m);dra
 </script>
 <script>(()=>{const t=document.querySelector('.top');const f=()=>document.documentElement.style.setProperty('--hh',t.offsetHeight+'px');f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(t)})();</script>
 <div id="cbar" hidden><b id="cbn"></b><button id="cgo">Сравнить</button><button class="x" id="cx" aria-label="Очистить сравнение">✕</button></div>
+<script>(()=>{const ID=116381973;const g=(n,p)=>{try{window.ym&&ym(ID,'reachGoal',n,p||{})}catch(e){}};
+let prev=location.hash;
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);try{window.ym&&ym(ID,'hit',location.href,{title:document.title+(h?' — '+h:''),referer:location.origin+location.pathname+prev})}catch(e){}prev=location.hash;
+if(h==='cmp')g('compare');else if(h)g('model_open',{model:h});});
+if(location.hash&&location.hash!=='#cmp')g('model_open',{model:location.hash.slice(1),entry:1});
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
+if(h.startsWith('tel:'))g('call');else if(h.startsWith('mailto:'))g('mail');else if(a.id==='shWa')g('wa_share',{model:location.hash.slice(1)});else if(a.id==='shCp')g('copy_link',{model:location.hash.slice(1)});else if(a.id==='shCmp')g('add_compare',{model:location.hash.slice(1)});else if(a.closest('.dl'))g('pdf_download',{model:location.hash.slice(1)});else if(a.dataset&&a.dataset.brand)g('brand_filter',{brand:a.dataset.brand});},true);})();</script>
 </body>
 </html>

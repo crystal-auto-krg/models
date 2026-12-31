@@ -376,6 +376,18 @@ body.noscroll{overflow:hidden}
  .kmgr{margin-top:auto;flex:none;background:#0B1F3A;color:#fff;border-radius:4mm;display:flex;align-items:center;gap:5mm;padding:5mm 6mm}
  .kmgr img{width:20mm;height:20mm;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.4)}.kmgr small{font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:#aab6c8}.kmgr b{display:block;font-size:13pt}.kmgr span{font-size:8pt;color:#cfd7e3}.kmgr .kmc{margin-left:auto;text-align:right}.kmgr .kmc b{font-size:12pt}
 }
+
+/* style C: sharp corners + dense grid */
+*,*:before,*:after{border-radius:0!important}
+.kmgr img,.mgr img{border-radius:50%!important}
+.tile .tck,.tile .tck b,.cst,.ct td .trs select,#pick .ptl,#pick .pan{border-radius:0!important}
+[data-g]{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;padding:6px 1px!important;margin:0 10px 0 0!important;box-shadow:none!important;min-height:0!important}
+[data-g]:hover{border-bottom-color:#9aa8bb!important}
+[data-g][aria-pressed="true"]{border-bottom-color:#0B1F3A!important;color:#0B1F3A!important;background:transparent!important}
+.band{background:transparent!important;margin-bottom:24px!important}
+.row{gap:3px!important}
+@media(min-width:721px){.band{grid-template-columns:110px minmax(0,1fr)!important}.band .lb{padding:12px!important}.band .lb b{font-size:16px!important}.row{padding:0 0 0 3px!important}.tile{flex-basis:230px!important}}
+@media(max-width:720px){.row{padding:3px 0 0!important}}
 </style>
 <section id="model" aria-live="polite">
   <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>

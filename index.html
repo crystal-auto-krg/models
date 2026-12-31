@@ -391,6 +391,7 @@ body.noscroll{overflow:hidden}
 
 .ct td .atr{display:block;width:100%;margin:0 0 6px;border:1.5px dashed #9aa8bb;background:#fff;color:var(--navy);padding:6px;font:700 12px Arial,sans-serif;cursor:pointer}.ct td .atr:hover{border-color:var(--navy)}
 #shTr{border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:0 16px;min-height:42px;font:700 14px Arial,sans-serif;cursor:pointer}
+@media(max-width:720px){.ct td .atr{font-size:11px;padding:5px 2px}.ct .atl{display:none}}
 </style>
 <section id="model" aria-live="polite">
   <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>
@@ -493,7 +494,7 @@ function drawCmp(){
   const can=L.length<4,n=L.length+(can?1:0);
   const opts=ORDER.map(b=>`<optgroup label="${b}">`+M.filter(m=>m.b===b&&!CMP.includes(m.c)).map(m=>`<option value="${esc(m.c)}">${esc(m.n)}</option>`).join('')+'</optgroup>').join('');
   const addCol=can?`<td class="addc"><div class="addm"><span>+ Добавить модель</span><button class="pkb" data-pick>Выбрать из плиток</button><select id="addSel" aria-label="Или выбрать из списка"><option value="">или из списка…</option>${opts}</select></div></td>`:'';
-  const head=L.map(([k,m,i])=>`<td><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b>${m.tr?`<label class="trs"><span>Комплектация</span><select data-trs="${esc(k)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select></label>`:''}${m.tr&&m.tr.length>1&&L.length<4&&L.filter(([x,mm])=>mm.c===m.c).length<m.tr.length?`<button class="atr" data-addtr="${esc(k)}">+ Другая комплектация</button>`:''}<div class="act"><button class="o" data-open="${esc(k)}">Открыть</button><button data-rm="${esc(k)}" aria-label="Убрать ${esc(m.n)}"><span class="rmt">Убрать</span><span class="rmx">✕</span></button></div></td>`).join('');
+  const head=L.map(([k,m,i])=>`<td><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b>${m.tr?`<label class="trs"><span>Комплектация</span><select data-trs="${esc(k)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select></label>`:''}${m.tr&&m.tr.length>1&&L.length<4&&L.filter(([x,mm])=>mm.c===m.c).length<m.tr.length?`<button class="atr" data-addtr="${esc(k)}">+ <span class="atl">Другая </span>комплектация</button>`:''}<div class="act"><button class="o" data-open="${esc(k)}">Открыть</button><button data-rm="${esc(k)}" aria-label="Убрать ${esc(m.n)}"><span class="rmt">Убрать</span><span class="rmx">✕</span></button></div></td>`).join('');
   let body='',grp='';
   for(const r of rows){
     if(r[0]==='g'){grp=`<tr class="gr"><th colspan="${n+1}">${r[1]}</th></tr>`;body+=grp;continue}

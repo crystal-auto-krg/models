@@ -427,6 +427,45 @@ html body #grp .fg.sg h3{display:none !important}
 html body #grp .fg.sg{margin-top:4px !important}
 @media(min-width:1100px){html body #lay{grid-template-columns:360px minmax(0,1fr)}html body .top .lp{width:360px}html body #pan header{padding:12px 20px 4px}html body #pan header b{font-size:18px}html body #pan footer{padding:6px 20px}}
 @media(max-width:1099px){html body #grp{padding:4px 20px 12px}html body #grp [data-g]{padding:5px 0!important;font-size:14px!important}html body #grp h3{margin:12px 0 4px!important}}
+
+.cso{display:flex;margin-top:6px;border:1.5px solid var(--navy)}
+.cso button{flex:1;border:0;background:#fff;color:var(--navy);padding:6px 4px;font:700 12px Arial,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.cso button.on{background:var(--navy);color:#fff}
+.csc img{width:120px!important;height:72px!important}
+.cst{padding:8px 0!important}
+@media(max-width:720px){.csc img{width:100%!important;height:52px!important}}
+
+.csc{display:grid!important;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:6px;align-items:start}
+.csc img{width:112px!important;height:68px!important;grid-row:1}
+.csc .csx{grid-row:1;align-self:center}
+.csc .csx select{display:none}
+.csc .cssel{grid-column:1/-1;grid-row:2;width:100%;padding:4px 6px;border:1.5px solid var(--navy);font:600 12px Arial,sans-serif;color:var(--navy);background:#fff}
+.csx b{font-size:15px!important}.csp{font-size:14px!important}
+@media(max-width:720px){
+ .cst{grid-template-columns:repeat(var(--m),minmax(0,1fr))!important}
+ .cstl{display:flex!important;grid-column:1/-1;align-items:center;gap:10px;padding:0 6px 6px!important}
+ .cstl .cso{margin:0;flex:1}
+ .csc{grid-template-columns:1fr;row-gap:3px}
+ .csc img{width:100%!important;height:56px!important}
+ .csc .csx{grid-row:2}.csc .cssel{grid-row:3;font-size:11px;padding:3px 2px}
+}
+@media(max-width:720px){.cst .csa{display:none!important}.csx b{font-size:13px!important}.csp{font-size:12px!important}}
+
+.cstl{padding:0 14px!important;display:flex;flex-direction:column;gap:5px;align-self:start}
+.cstl .csn{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2a6bc4}
+.cso{flex-direction:column;margin-top:0!important}
+.cso button{text-align:left;padding:5px 8px!important;font-size:12px!important}
+.cso button+button{border-top:1.5px solid var(--navy)}
+.cso .mb{display:none}
+.kps2{border:0;background:#1f8a4c;color:#fff;padding:6px 8px;font:700 12px Arial,sans-serif;text-align:left;cursor:pointer;letter-spacing:0;text-transform:none}
+.kps2:hover{background:#18723e}
+.clr2{border:0;background:none;color:#6b7482;padding:0;font:600 11px Arial,sans-serif;text-decoration:underline;cursor:pointer;text-align:left;letter-spacing:0;text-transform:none}
+@media(max-width:720px){.cstl .csn,.kps2,.clr2{display:none}.cso{flex-direction:row}.cso button+button{border-top:0}.cso .dk{display:none}.cso .mb{display:inline}.cso button{text-align:center}}
+
+.cstl .kps2{order:-2}.cstl .csn{order:-3}
+.ctlw .kpb{order:-1}.ctlw small{order:-2}
+@media(max-width:720px){.cstl{flex-direction:row!important;align-items:stretch!important;padding:0 6px 6px!important}.cstl .cso{flex:1;display:flex}.cstl .cso button{flex:1}}
+@media(min-width:721px){.cst{padding:8px 0 12px!important}}
 </style>
 <section id="model" aria-live="polite">
   <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>
@@ -542,7 +581,7 @@ function drawCmp(){
   }
   if(ONLYD)body=body.replace(/<tr class="gr"><th colspan="\d+">[^<]*<\/th><\/tr>(?=<tr class="gr"|$)/g,'');
   const prev=window._cmpVals||{};
-  const stick=L.length?`<div class="cst" id="cst" aria-hidden="false"><div class="cstl">Сравнение<button class="kps" data-kp>📄 Создать КП</button></div>${L.map(([k,m,i])=>{const t=i>=0?m.tr[i]:null;return `<div class="csc"><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><div class="csx"><b>${esc(m.n)}</b>${m.tr&&m.tr.length>1?`<select data-trs="${esc(k)}" aria-label="Комплектация ${esc(m.n)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select>`:`<small>${esc(t?(t.n==='—'?t.s:t.n+' · '+t.s):m.ty)}</small>`}<span class="csp">${t?fmt(t.p):esc(mln(m.pr))}</span></div></div>`}).join('')}${can?'<div class="csc csa"><button data-pick>+ Добавить</button></div>':''}</div>`:'';
+  const stick=L.length?`<div class="cst" id="cst" aria-hidden="false"><div class="cstl"><span class="csn">${L.length} ${word(L.length)} в сравнении</span>${L.length>1?`<div class="cso"><button data-od="0" class="${ONLYD?'':'on'}"><span class="dk">Все характеристики</span><span class="mb">Все</span></button><button data-od="1" class="${ONLYD?'on':''}"><span class="dk">Только различия</span><span class="mb">Различия</span></button></div>`:''}<button class="kps2" data-kp>📄 Создать КП</button><button class="clr2" data-clr>Очистить сравнение</button></div>${L.map(([k,m,i])=>{const t=i>=0?m.tr[i]:null;return `<div class="csc"><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><div class="csx"><b>${esc(m.n)}</b>${m.tr&&m.tr.length>1?`<select data-trs="${esc(k)}" aria-label="Комплектация ${esc(m.n)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select>`:`<small>${esc(t?(t.n==='—'?t.s:t.n+' · '+t.s):m.ty)}</small>`}<span class="csp">${t?fmt(t.p):esc(mln(m.pr))}</span></div>${m.tr&&m.tr.length>1?`<select class="cssel" data-trs="${esc(k)}" aria-label="Комплектация ${esc(m.n)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select>`:''}</div>`}).join('')}${can?'<div class="csc csa"><button data-pick>+ Добавить</button></div>':''}</div>`:'';
   const wasOn=!!document.querySelector('#cst.on');
   const same=L.length>1&&L.every(([k,m])=>m.c===L[0][1].c);const h1=document.querySelector('#cmpv h1');if(h1)h1.innerHTML=same?`${esc(L[0][1].b)} ${esc(L[0][1].n)}: сравнение комплектаций`:'Сравнение моделей';
   document.getElementById('ctw').innerHTML=stick+(L.length?`<div class="tog">${L.length>1?`<button data-od="0" class="${ONLYD?'':'on'}">Все характеристики</button><button data-od="1" class="${ONLYD?'on':''}">Только различия</button>`:''}<button class="kpb" data-kp>📄 Создать КП</button>${can?'<button class="madd" data-pick>+ Добавить</button>':''}<span class="lg"><span class="y">●</span> есть &nbsp; <span class="n">—</span> нет или не указано в прайсе</span></div>`:'')+`<table class="ct n${n}" style="--m:${L.length}"><thead><tr><th class="ctl">${L.length?`<div class="ctlw"><small>${L.length} ${word(L.length)} в сравнении</small>${L.length>1?`<div class="ctg"><button data-od="0" class="${ONLYD?'':'on'}">Все характеристики</button><button data-od="1" class="${ONLYD?'on':''}">Только различия</button></div>`:''}<button class="kpb" data-kp>📄 Создать КП</button><button class="clr" data-clr>Очистить сравнение</button><span class="lg"><span class="y">●</span> есть<br><span class="n">—</span> нет или не указано в прайсе</span></div>`:''}</th>${head}${addCol}</tr></thead><tbody>${L.length?body:''}</tbody></table>`+(L.length?'':'<p>Выберите модели для сравнения: до 4 моделей.</p>');

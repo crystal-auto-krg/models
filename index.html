@@ -388,10 +388,13 @@ body.noscroll{overflow:hidden}
 .row{gap:3px!important}
 @media(min-width:721px){.band{grid-template-columns:110px minmax(0,1fr)!important}.band .lb{padding:12px!important}.band .lb b{font-size:16px!important}.row{padding:0 0 0 3px!important}.tile{flex-basis:230px!important}}
 @media(max-width:720px){.row{padding:3px 0 0!important}}
+
+.ct td .atr{display:block;width:100%;margin:0 0 6px;border:1.5px dashed #9aa8bb;background:#fff;color:var(--navy);padding:6px;font:700 12px Arial,sans-serif;cursor:pointer}.ct td .atr:hover{border-color:var(--navy)}
+#shTr{border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:0 16px;min-height:42px;font:700 14px Arial,sans-serif;cursor:pointer}
 </style>
 <section id="model" aria-live="polite">
   <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>
-  <div class="shr"><button class="wa" id="shWa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Отправить в WhatsApp</button><button id="shCp"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></svg>Скопировать ссылку</button><button id="shCmp">+ К сравнению</button></div>
+  <div class="shr"><button class="wa" id="shWa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Отправить в WhatsApp</button><button id="shCp"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></svg>Скопировать ссылку</button><button id="shCmp">+ К сравнению</button><button id="shTr" hidden>⇄ Сравнить комплектации</button></div>
   <div class="cpy" id="cpy"></div>
   <div class="photo"><img id="mp" alt=""></div>
   <div class="kp" id="kp"></div>
@@ -467,7 +470,7 @@ const OWN=/crystal-auto\.kz$|github\.io$|netlify\.app$/.test(location.hostname);
 const linkTo=(h,src)=>(OWN?location.origin+location.pathname:PUB)+(src?'?utm_source='+src+'&utm_medium=share':'')+(h?'#'+h:'');
 let CMP=[];try{CMP=JSON.parse(localStorage.getItem('cmp')||'[]')}catch(e){}
 const saveCmp=()=>{try{localStorage.setItem('cmp',JSON.stringify(CMP))}catch(e){}drawHome();drawBar()};
-const getM=k=>{const [c,a]=k.split('~'),m0=byC[c];return m0?(a&&m0.alt&&m0.alt[a]?{...m0,...m0.alt[a]}:m0):null};
+const getM=k=>{const [c,a]=k.split('#')[0].split('~'),m0=byC[c];return m0?(a&&m0.alt&&m0.alt[a]?{...m0,...m0.alt[a]}:m0):null};
 function togCmp(k){const c=k.split('~')[0];const i=CMP.findIndex(x=>x===k||(!k.includes('~')&&x.split('~')[0]===c));if(i>=0){delete TRS[CMP[i]];CMP.splice(i,1)}else{if(CMP.length>=4){const d=CMP.shift();delete TRS[d]}CMP.push(k);try{ym(116381973,'reachGoal','add_compare')}catch(e){}}saveTrs();saveCmp()}
 function drawBar(){const b=document.getElementById('cbar');const L=CMP.map(getM).filter(Boolean);b.hidden=!L.length||document.body.classList.contains('cm');document.getElementById('cbn').textContent='Сравнение: '+L.map(m=>m.n).join(', ');document.getElementById('cgo').textContent='Сравнить ('+L.length+')';}
 const FU={b:'Бензин',d:'Дизель',h:'Гибрид',g:'Газ / бензин'},KP={auto:'Автомат',robot:'Робот',manual:'Механика',hyb:'Гибридная'},DR={front:'Передний',part:'Подключаемый полный (Part-Time)',tod:'Автоматический полный (TOD)',awd:'Полный (муфта)',r:'4×2','4wd':'Полный'};
@@ -476,7 +479,7 @@ let TRS={},ONLYD=false;try{TRS=JSON.parse(localStorage.getItem('trs')||'{}')}cat
 const saveTrs=()=>{try{localStorage.setItem('trs',JSON.stringify(TRS))}catch(e){}};
 const FEAT=[['wheels','Колёсные диски'],['led','Светодиодные фары'],['pano','Панорамная крыша / люк'],['seat','Отделка сидений'],['eseat','Электросиденье водителя'],['mem','Память сиденья'],['heatF','Подогрев передних сидений'],['vent','Вентиляция сидений'],['heatR','Подогрев задних сидений'],['heatW','Подогрев руля'],['clim','Климат-контроль'],['keyless','Бесключевой доступ'],['trunk','Электропривод багажника'],['wcharge','Беспроводная зарядка'],['screen','Экран мультимедиа'],['carplay','CarPlay / Android Auto'],['hud','Проекционный дисплей'],['cam','Камеры'],['pdc','Датчики парковки'],['cruise','Круиз-контроль'],['acc','Адаптивный круиз'],['lka','Удержание в полосе'],['bsd','Контроль слепых зон'],['aeb','Экстренное торможение'],['bags','Подушки безопасности'],['epb','Электроручник'],['amb','Контурная подсветка'],['audio','Аудиосистема'],['hbeam','Авто дальний свет'],['autopark','Автопарковка'],['off','Внедорожное оснащение']];
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';
-const trIdx=(k,m)=>{if(!m.tr)return -1;if(TRS[k]!=null&&m.tr[TRS[k]])return TRS[k];const a=k.split('~')[1];return a==='part'?1:0};
+const trIdx=(k,m)=>{if(!m.tr)return -1;if(TRS[k]!=null&&m.tr[TRS[k]])return TRS[k];const h=k.split('#')[1];if(h!=null&&m.tr[+h])return +h;const a=k.split('~')[1];return a==='part'?1:0};
 function drawCmp(){
   const L=CMP.map(k=>{const m=getM(k);return m?[k,m,trIdx(k,m)]:null}).filter(Boolean);
   const T=(m,i)=>i>=0?m.tr[i]:null;
@@ -490,7 +493,7 @@ function drawCmp(){
   const can=L.length<4,n=L.length+(can?1:0);
   const opts=ORDER.map(b=>`<optgroup label="${b}">`+M.filter(m=>m.b===b&&!CMP.includes(m.c)).map(m=>`<option value="${esc(m.c)}">${esc(m.n)}</option>`).join('')+'</optgroup>').join('');
   const addCol=can?`<td class="addc"><div class="addm"><span>+ Добавить модель</span><button class="pkb" data-pick>Выбрать из плиток</button><select id="addSel" aria-label="Или выбрать из списка"><option value="">или из списка…</option>${opts}</select></div></td>`:'';
-  const head=L.map(([k,m,i])=>`<td><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b>${m.tr?`<label class="trs"><span>Комплектация</span><select data-trs="${esc(k)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select></label>`:''}<div class="act"><button class="o" data-open="${esc(k)}">Открыть</button><button data-rm="${esc(k)}" aria-label="Убрать ${esc(m.n)}"><span class="rmt">Убрать</span><span class="rmx">✕</span></button></div></td>`).join('');
+  const head=L.map(([k,m,i])=>`<td><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b>${m.tr?`<label class="trs"><span>Комплектация</span><select data-trs="${esc(k)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select></label>`:''}${m.tr&&m.tr.length>1&&L.length<4&&L.filter(([x,mm])=>mm.c===m.c).length<m.tr.length?`<button class="atr" data-addtr="${esc(k)}">+ Другая комплектация</button>`:''}<div class="act"><button class="o" data-open="${esc(k)}">Открыть</button><button data-rm="${esc(k)}" aria-label="Убрать ${esc(m.n)}"><span class="rmt">Убрать</span><span class="rmx">✕</span></button></div></td>`).join('');
   let body='',grp='';
   for(const r of rows){
     if(r[0]==='g'){grp=`<tr class="gr"><th colspan="${n+1}">${r[1]}</th></tr>`;body+=grp;continue}
@@ -503,6 +506,7 @@ function drawCmp(){
   const prev=window._cmpVals||{};
   const stick=L.length?`<div class="cst" id="cst" aria-hidden="false"><div class="cstl">Сравнение<button class="kps" data-kp>📄 Создать КП</button></div>${L.map(([k,m,i])=>{const t=i>=0?m.tr[i]:null;return `<div class="csc"><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><div class="csx"><b>${esc(m.n)}</b>${m.tr&&m.tr.length>1?`<select data-trs="${esc(k)}" aria-label="Комплектация ${esc(m.n)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select>`:`<small>${esc(t?(t.n==='—'?t.s:t.n+' · '+t.s):m.ty)}</small>`}<span class="csp">${t?fmt(t.p):esc(mln(m.pr))}</span></div></div>`}).join('')}${can?'<div class="csc csa"><button data-pick>+ Добавить</button></div>':''}</div>`:'';
   const wasOn=!!document.querySelector('#cst.on');
+  const same=L.length>1&&L.every(([k,m])=>m.c===L[0][1].c);const h1=document.querySelector('#cmpv h1');if(h1)h1.innerHTML=same?`${esc(L[0][1].b)} ${esc(L[0][1].n)}: сравнение комплектаций`:'Сравнение моделей';
   document.getElementById('ctw').innerHTML=stick+(L.length?`<div class="tog">${L.length>1?`<button data-od="0" class="${ONLYD?'':'on'}">Все характеристики</button><button data-od="1" class="${ONLYD?'on':''}">Только различия</button>`:''}<button class="kpb" data-kp>📄 Создать КП</button>${can?'<button class="madd" data-pick>+ Добавить</button>':''}<span class="lg"><span class="y">●</span> есть &nbsp; <span class="n">—</span> нет или не указано в прайсе</span></div>`:'')+`<table class="ct n${n}" style="--m:${L.length}"><thead><tr><th></th>${head}${addCol}</tr></thead><tbody>${L.length?body:''}</tbody></table>`+(L.length?'':'<p>Выберите модели для сравнения: до 4 моделей.</p>');
   const cst=document.getElementById('cst');if(cst){if(wasOn){cst.classList.add('on','nt');requestAnimationFrame(()=>requestAnimationFrame(()=>cst.classList.remove('nt')))}cst.style.setProperty('--n',n);cst.style.setProperty('--m',L.length);const th=document.querySelector('.ct thead');if(window._io)window._io.disconnect();window._io=new IntersectionObserver(([e])=>cst.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0),{rootMargin:'-'+(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||84)+'px 0px 0px 0px'});window._io.observe(th)}
   // flash changed cells
@@ -513,7 +517,7 @@ function drawCmp(){
 
 const KPF=['wheels','led','pano','seat','eseat','mem','heatF','vent','heatR','heatW','clim','keyless','trunk','wcharge','screen','carplay','hud','cam','pdc','cruise','acc','lka','bsd','aeb','bags','epb','amb','audio','hbeam','autopark','off'];
 function kpList(){return CMP.map(k=>{const m=getM(k);return m?[k,m,trIdx(k,m)]:null}).filter(Boolean)}
-function kpTitle(L){return L.length===1?`${L[0][1].b} ${L[0][1].n} для вашего бизнеса`:`${L.length} ${word(L.length)} для вашего автопарка`}
+function kpTitle(L){if(L.length>1&&L.every(([k,m])=>m.c===L[0][1].c))return `${L[0][1].b} ${L[0][1].n}: сравнение комплектаций`;return L.length===1?`${L[0][1].b} ${L[0][1].n} для вашего бизнеса`:`${L.length} ${word(L.length)} для вашего автопарка`}
 const trName=(m,i)=>{const t=i>=0&&m.tr?m.tr[i]:null;return t?(t.n==='—'?t.s:t.n+' · '+t.s):''};
 function openKP(){
   const L=kpList();if(!L.length)return;
@@ -591,7 +595,7 @@ function show(){
   const [hc,ha]=location.hash.slice(1).split('~'),m0=byC[hc],m=m0&&ha&&m0.alt&&m0.alt[ha]?{...m0,...m0.alt[ha]}:m0;
   if(!m){document.body.classList.remove('m');drawBar();document.getElementById('pages').innerHTML='';if(last){const t=document.querySelector('.tile[data-c="'+last+'"]');if(t){requestAnimationFrame(()=>{t.scrollIntoView({block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)})}}return}
   last=m.c;curKey=location.hash.slice(1);
-  {const on=CMP.includes(curKey);const b=document.getElementById('shCmp');b.textContent=on?'✓ В сравнении':'+ К сравнению';b.classList.toggle('on',on);document.getElementById('cpy').className='cpy';}
+  {const _m=getM(curKey),_t=document.getElementById('shTr');if(_t){_t.hidden=!(_m&&_m.tr&&_m.tr.length>1);if(_m&&_m.tr)_t.textContent=`⇄ Сравнить комплектации (${Math.min(_m.tr.length,4)})`}}{const on=CMP.includes(curKey);const b=document.getElementById('shCmp');b.textContent=on?'✓ В сравнении':'+ К сравнению';b.classList.toggle('on',on);document.getElementById('cpy').className='cpy';}
   closeP();document.body.classList.add('m');
   const s=document.getElementById('model');s.style.setProperty('--c',C[m.b]);
   document.getElementById('mb').textContent=m.b+' · '+m.ty;
@@ -628,6 +632,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#shCp')){const u=linkTo(curKey,'link'),box=document.getElementById('cpy');const ok=()=>{box.textContent='Ссылка скопирована: '+u;box.className='cpy show'};const fail=()=>{box.innerHTML='Скопируйте ссылку: <input readonly>';const i=box.querySelector('input');i.value=u;box.className='cpy show';i.focus();i.select()};try{navigator.clipboard.writeText(u).then(ok,fail)}catch(err){fail()}return}
   if(e.target.closest('#shCmp')){const i=CMP.indexOf(curKey);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=4)CMP.shift();CMP.push(curKey)}saveCmp();const on=CMP.includes(curKey),b=document.getElementById('shCmp');b.textContent=on?'✓ В сравнении':'+ К сравнению';b.classList.toggle('on',on);return}
   if(e.target.closest('[data-kp]')){openKP();return}
+  const at=e.target.closest('[data-addtr]');if(at){const k=at.dataset.addtr,m=getM(k),base=k.split('#')[0];const used=CMP.filter(x=>x.split('#')[0]===base).map(x=>trIdx(x,getM(x)));const j=m.tr.findIndex((t,i)=>!used.includes(i));if(j>=0&&CMP.length<4){const nk=base+'#'+j;TRS[nk]=j;saveTrs();CMP.splice(CMP.indexOf(k)+1,0,nk);saveCmp();drawCmp();drawBar()}return}
+  if(e.target.closest('#shTr')){const m=getM(curKey),base=curKey;CMP=m.tr.slice(0,4).map((t,j)=>j?base+'#'+j:base);CMP.forEach((x,j)=>TRS[x]=j);saveTrs();saveCmp();location.hash='cmp';return}
   if(e.target.closest('[data-kpclose]')||e.target.id==='kpd'){document.getElementById('kpd').hidden=true;return}
   if(e.target.closest('[data-kpgo]')){makeKP();return}
   const vb=e.target.closest('[data-vat]');if(vb){document.querySelectorAll('#kpd [data-vat]').forEach(x=>x.classList.toggle('on',x===vb));return}

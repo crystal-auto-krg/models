@@ -335,6 +335,47 @@ body.noscroll{overflow:hidden}
 .tile .tck.on b{font-size:14px}
 .tile span:not(.tck){padding-right:40px}
 .tile>i,.tile>em,.tile>span{z-index:2}
+
+/* KP button + dialog */
+.tog .kpb{background:#1f8a4c;border-color:#1f8a4c;color:#fff}.tog .kpb:hover{background:#18723e}
+.cst .kps{display:block;margin-top:6px;border:0;background:#1f8a4c;color:#fff;border-radius:999px;padding:7px 12px;font:700 12px Arial,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+#kpd{position:fixed;inset:0;z-index:60;background:rgba(11,31,58,.55);display:flex;align-items:center;justify-content:center;padding:16px}#kpd[hidden]{display:none}
+.kpp{background:#fff;border-radius:16px;width:min(460px,100%);padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.3);max-height:100%;overflow:auto}
+.kpp h3{margin:0 0 4px;font-size:21px}.kpp p{margin:0 0 14px;font-size:13px;color:var(--mut)}
+.kf{display:block;margin-bottom:11px}.kf span{display:block;font-size:12px;font-weight:700;color:#4b5767;margin-bottom:4px}
+.kf input{width:100%;box-sizing:border-box;border:1.5px solid #c9d2de;border-radius:10px;padding:10px 11px;font:15px Arial,sans-serif;color:var(--navy)}.kf input:focus{outline:2px solid #2a6bc4;border-color:#2a6bc4}
+.kseg{display:flex;border:1.5px solid var(--navy);border-radius:10px;overflow:hidden}.kseg button{flex:1;border:0;background:#fff;padding:9px;font:700 13px Arial,sans-serif;color:var(--navy);cursor:pointer}.kseg button.on{background:var(--navy);color:#fff}
+.kc{display:flex;gap:8px;align-items:center;font-size:14px;margin:7px 0;cursor:pointer}.kc input{width:18px;height:18px;accent-color:#0B1F3A}
+.kbt{display:flex;gap:8px;margin-top:16px}.kbt button{flex:1;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:12px;font:800 14px Arial,sans-serif;cursor:pointer}.kbt .p{background:var(--navy);color:#fff}
+.khint{display:block;margin-top:8px;font-size:12px;color:var(--mut);text-align:center}
+#kpdoc{display:none}
+@media print{
+ @page{size:A4;margin:0}
+ body.kprint>*:not(#kpdoc){display:none!important}
+ body.kprint #kpdoc{display:block}
+ body.kprint{background:#fff;margin:0;padding:0}
+ #kpdoc{font-family:Arial,sans-serif;color:#0B1F3A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .kpg{display:flex;flex-direction:column;width:210mm;height:297mm;box-sizing:border-box;padding:11mm 12mm 16mm;position:relative;page-break-after:always;break-after:page;overflow:hidden;font-size:9.5pt}
+ .kpg:last-child{page-break-after:auto;break-after:auto}
+ .khd{padding-bottom:3mm}.klg{height:9mm;display:block}
+ .kbr{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:2px solid #0B1F3A;border-bottom:1px solid #d5dbe3;height:12mm}.kbr span{display:flex;align-items:center;justify-content:center;border-left:1px solid #e3e7ed}.kbr span:first-child{border-left:0}.kbr img{height:4.2mm;max-width:30mm;object-fit:contain;filter:brightness(0);opacity:.85}.kbr img.ktk{height:8.5mm;filter:none;opacity:1}.kbr img.kjc{height:6mm}
+ .kttl{margin:6mm 0 4mm}.kttl small{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:#6b7482;font-weight:700}.kttl h1{margin:1mm 0 3mm;font-size:22pt;line-height:1.1}
+ .kto{display:flex;justify-content:space-between;font-size:9.5pt;color:#4b5767;border-top:1px solid #e3e7ed;padding-top:2mm}
+ .kcards{display:grid;gap:3mm}.kcards.k1{grid-template-columns:1fr}.kcards.k2{grid-template-columns:1fr 1fr}.kcards.k3{grid-template-columns:repeat(3,1fr)}.kcards.k4{grid-template-columns:repeat(4,1fr)}
+ .kcard{background:#f5f7fa;border-radius:3mm;overflow:hidden;padding-bottom:3mm}.kcard img{width:100%;height:32mm;object-fit:cover;display:block}.kcards.k1 .kcard img{height:70mm}.kcards.k2 .kcard img{height:42mm}.kcards.k4 .kcard img{height:25mm}
+ .kcard small,.kcard b,.kcard i,.kcard .kpr{display:block;padding:0 3mm}.kcard small{font-size:7pt;color:#6b7482;margin-top:2mm;letter-spacing:.06em}.kcard b{font-size:12pt}.kcard i{font-style:normal;font-size:8pt;color:#4b5767;margin:.5mm 0 1.5mm}
+ .kpr{font-size:13pt;font-weight:800}.kpr s{display:block;font-size:8pt;font-weight:400;color:#9aa3af}.kpr em{display:block;font-style:normal;font-size:7.5pt;font-weight:400;color:#6b7482}
+ #kpdoc h2{font-size:11pt;margin:6mm 0 2mm;text-transform:uppercase;letter-spacing:.04em}#kpdoc h2.k0{margin-top:0}#kpdoc h2 span{color:#2a6bc4;margin-right:2mm}
+ .kt{width:100%;border-collapse:collapse;table-layout:fixed}.kt th,.kt td{text-align:left;padding:1.3mm 2mm;border-bottom:1px solid #e8ebf0;font-size:8.5pt;vertical-align:middle;line-height:1.25}
+ .kt th{width:30%;color:#4b5767;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kt.k1 th{width:45%}.kt.k4 th{width:26%}.kt tr.df td{background:#fff8ea}
+ .kt thead td{border-bottom:2px solid #0B1F3A}.kt thead td b{display:block;font-size:10pt}.kt thead td small{font-size:7.5pt;color:#6b7482}
+ #kpdoc .y{color:#1f8a4c;font-weight:800}#kpdoc .n{color:#b9c0ca}.klgd{font-size:7.5pt;color:#6b7482;margin:1.5mm 0 0}.ksw{display:inline-block;width:3mm;height:2.5mm;background:#fff8ea;border:1px solid #f0dfb8;vertical-align:middle}
+ .kt.k4 th,.kt.k4 td{padding:1mm 1.6mm;font-size:7.8pt;line-height:1.2}.kt.k4 thead td b{font-size:9pt}
+ .kcond{margin:0 0 4mm;padding-left:5mm;font-size:9pt;line-height:1.6;color:#33404f}
+ .kft{position:absolute;left:12mm;right:12mm;bottom:6mm;font-size:7.5pt;color:#8a93a0;border-top:1px solid #e3e7ed;padding-top:2mm}
+ .kmgr{margin-top:auto;flex:none;background:#0B1F3A;color:#fff;border-radius:4mm;display:flex;align-items:center;gap:5mm;padding:5mm 6mm}
+ .kmgr img{width:20mm;height:20mm;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.4)}.kmgr small{font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:#aab6c8}.kmgr b{display:block;font-size:13pt}.kmgr span{font-size:8pt;color:#cfd7e3}.kmgr .kmc{margin-left:auto;text-align:right}.kmgr .kmc b{font-size:12pt}
+}
 </style>
 <section id="model" aria-live="polite">
   <div class="mh"><div><small id="mb"></small><h1 id="mn"></h1></div></div>
@@ -448,14 +489,69 @@ function drawCmp(){
   }
   if(ONLYD)body=body.replace(/<tr class="gr"><th colspan="\d+">[^<]*<\/th><\/tr>(?=<tr class="gr"|$)/g,'');
   const prev=window._cmpVals||{};
-  const stick=L.length?`<div class="cst" id="cst" aria-hidden="false"><div class="cstl">Сравнение</div>${L.map(([k,m,i])=>{const t=i>=0?m.tr[i]:null;return `<div class="csc"><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><div class="csx"><b>${esc(m.n)}</b>${m.tr&&m.tr.length>1?`<select data-trs="${esc(k)}" aria-label="Комплектация ${esc(m.n)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select>`:`<small>${esc(t?(t.n==='—'?t.s:t.n+' · '+t.s):m.ty)}</small>`}<span class="csp">${t?fmt(t.p):esc(mln(m.pr))}</span></div></div>`}).join('')}${can?'<div class="csc csa"><button data-pick>+ Добавить</button></div>':''}</div>`:'';
+  const stick=L.length?`<div class="cst" id="cst" aria-hidden="false"><div class="cstl">Сравнение<button class="kps" data-kp>📄 Создать КП</button></div>${L.map(([k,m,i])=>{const t=i>=0?m.tr[i]:null;return `<div class="csc"><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><div class="csx"><b>${esc(m.n)}</b>${m.tr&&m.tr.length>1?`<select data-trs="${esc(k)}" aria-label="Комплектация ${esc(m.n)}">${m.tr.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(t.n==='—'?t.s:t.n+' · '+t.s)}</option>`).join('')}</select>`:`<small>${esc(t?(t.n==='—'?t.s:t.n+' · '+t.s):m.ty)}</small>`}<span class="csp">${t?fmt(t.p):esc(mln(m.pr))}</span></div></div>`}).join('')}${can?'<div class="csc csa"><button data-pick>+ Добавить</button></div>':''}</div>`:'';
   const wasOn=!!document.querySelector('#cst.on');
-  document.getElementById('ctw').innerHTML=stick+(L.length>1?`<div class="tog"><button data-od="0" class="${ONLYD?'':'on'}">Все характеристики</button><button data-od="1" class="${ONLYD?'on':''}">Только различия</button>${can?'<button class="madd" data-pick>+ Добавить</button>':''}<span class="lg"><span class="y">●</span> есть &nbsp; <span class="n">—</span> нет или не указано в прайсе</span></div>`:'')+`<table class="ct n${n}" style="--m:${L.length}"><thead><tr><th></th>${head}${addCol}</tr></thead><tbody>${L.length?body:''}</tbody></table>`+(L.length?'':'<p>Выберите модели для сравнения: до 4 моделей.</p>');
+  document.getElementById('ctw').innerHTML=stick+(L.length?`<div class="tog">${L.length>1?`<button data-od="0" class="${ONLYD?'':'on'}">Все характеристики</button><button data-od="1" class="${ONLYD?'on':''}">Только различия</button>`:''}<button class="kpb" data-kp>📄 Создать КП</button>${can?'<button class="madd" data-pick>+ Добавить</button>':''}<span class="lg"><span class="y">●</span> есть &nbsp; <span class="n">—</span> нет или не указано в прайсе</span></div>`:'')+`<table class="ct n${n}" style="--m:${L.length}"><thead><tr><th></th>${head}${addCol}</tr></thead><tbody>${L.length?body:''}</tbody></table>`+(L.length?'':'<p>Выберите модели для сравнения: до 4 моделей.</p>');
   const cst=document.getElementById('cst');if(cst){if(wasOn){cst.classList.add('on','nt');requestAnimationFrame(()=>requestAnimationFrame(()=>cst.classList.remove('nt')))}cst.style.setProperty('--n',n);cst.style.setProperty('--m',L.length);const th=document.querySelector('.ct thead');if(window._io)window._io.disconnect();window._io=new IntersectionObserver(([e])=>cst.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0),{rootMargin:'-'+(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||84)+'px 0px 0px 0px'});window._io.observe(th)}
   // flash changed cells
   const cur={};document.querySelectorAll('.ct tbody tr:not(.gr):not(.lr)').forEach(tr=>{const h=tr.querySelector('th').textContent;[...tr.querySelectorAll('td:not(.addc)')].forEach((td,ci)=>{const key=h+'|'+(L[ci]||[])[0];cur[key]=td.innerHTML;if(window._flashCol===L[ci]?.[0]&&prev[key]!==undefined&&prev[key]!==td.innerHTML)td.classList.add('chg')})});window._cmpVals=cur;window._flashCol=null;
   const se=document.getElementById('addSel');if(se)se.addEventListener('change',()=>{if(se.value){CMP.push(se.value);saveCmp();drawCmp()}});
   document.querySelectorAll('[data-trs]').forEach(x=>x.addEventListener('change',()=>{TRS[x.dataset.trs]=+x.value;saveTrs();window._flashCol=x.dataset.trs;const y=scrollY;drawCmp();scrollTo(0,y)}));
+}
+
+const KPF=['wheels','led','pano','seat','eseat','mem','heatF','vent','heatR','heatW','clim','keyless','trunk','wcharge','screen','carplay','hud','cam','pdc','cruise','acc','lka','bsd','aeb','bags','epb','amb','audio','hbeam','autopark','off'];
+function kpList(){return CMP.map(k=>{const m=getM(k);return m?[k,m,trIdx(k,m)]:null}).filter(Boolean)}
+function kpTitle(L){return L.length===1?`${L[0][1].b} ${L[0][1].n} для вашего бизнеса`:`${L.length} ${word(L.length)} для вашего автопарка`}
+const trName=(m,i)=>{const t=i>=0&&m.tr?m.tr[i]:null;return t?(t.n==='—'?t.s:t.n+' · '+t.s):''};
+function openKP(){
+  const L=kpList();if(!L.length)return;
+  let d=document.getElementById('kpd');
+  if(!d){d=document.createElement('div');d.id='kpd';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Создать КП');document.body.appendChild(d)}
+  let cl='';try{cl=localStorage.getItem('kpClient')||''}catch(e){}
+  d.innerHTML=`<div class="kpp"><h3>КП: ${L.length===1?esc(L[0][1].n):'сравнение '+L.length+' '+word(L.length)}</h3><p>${L.map(([k,m,i])=>esc(m.n+(trName(m,i)?' '+(m.tr[i].n==='—'?'':m.tr[i].n):''))).join(' · ')}</p>
+  <label class="kf"><span>Компания или клиент</span><input id="kpCl" value="${esc(cl)}" placeholder="Например, ТОО «Компания»" autocomplete="organization"></label>
+  <label class="kf"><span>Заголовок</span><input id="kpTt" value="${esc(kpTitle(L))}"></label>
+  <div class="kf"><span>Цены</span><div class="kseg"><button data-vat="0" class="on">без НДС</button><button data-vat="1">с НДС</button></div></div>
+  <label class="kc"><input type="checkbox" id="kpDf" ${L.length>1?'checked':'disabled'}> Подсвечивать различия</label>
+  <label class="kc"><input type="checkbox" id="kpOd" ${L.length>1?'':'disabled'}> Оснащение: только различающиеся строки</label>
+  <label class="kc"><input type="checkbox" id="kpCo" checked> Условия и карточка менеджера</label>
+  <div class="kbt"><button data-kpclose>Отмена</button><button class="p" data-kpgo>Скачать PDF</button></div>
+  <small class="khint">Откроется окно печати — выберите «Сохранить как PDF».</small></div>`;
+  d.hidden=false;setTimeout(()=>document.getElementById('kpCl').focus(),50);
+}
+function makeKP(){
+  const L=kpList(),n=L.length;
+  const cl=document.getElementById('kpCl').value.trim(),tt=document.getElementById('kpTt').value.trim()||kpTitle(L);
+  const vat=document.querySelector('#kpd [data-vat].on').dataset.vat==='1'?'с НДС':'без НДС';
+  const hl=document.getElementById('kpDf').checked&&n>1,od=document.getElementById('kpOd').checked&&n>1,co=document.getElementById('kpCo').checked;
+  try{localStorage.setItem('kpClient',cl)}catch(e){}
+  const T=(m,i)=>i>=0&&m.tr?m.tr[i]:null;
+  const sp=(m,i,f)=>{const t=T(m,i);return (t&&t.o&&t.o[f])||(m.sp&&m.sp[f])||'—'};
+  const ce=v=>v==='●'?'<span class="y">●</span>':v==='—'?'<span class="n">—</span>':esc(v);
+  const row=(l,vals,raw)=>{const d=hl&&raw.some(v=>String(v)!==String(raw[0]));return `<tr${d?' class="df"':''}><th>${l}</th>${vals.map(v=>`<td>${v}</td>`).join('')}</tr>`};
+  const SP=[['Двигатель',(m,i)=>sp(m,i,'eng')],['Мощность, л.с.',(m,i)=>sp(m,i,'hp')],['Крутящий момент, Нм',(m,i)=>sp(m,i,'nm')],['Коробка передач',(m,i)=>{const v=sp(m,i,'gb');return v!=='—'?v:lst(m.kpp,KP)}],['Привод',(m,i)=>{const v=sp(m,i,'dr');return v!=='—'?v:lst(m.drv,DR)}],['Разгон 0–100 км/ч, с',(m,i)=>sp(m,i,'acc')],['Расход смешанный, л/100 км',(m,i)=>sp(m,i,'fc')],['Габариты Д×Ш×В, мм',(m,i)=>sp(m,i,'dim')],['Колёсная база, мм',(m,i)=>sp(m,i,'wb')],['Клиренс, мм',(m,i)=>sp(m,i,'cl')],['Снаряжённая масса, кг',(m,i)=>sp(m,i,'mass')],['Багажник, л',(m,i)=>sp(m,i,'trunk')],['Мест',m=>lst(m.seats)]];
+  let spec='';for(const [l,f] of SP){const raw=L.map(([k,m,i])=>f(m,i));if(raw.every(v=>v==='—'))continue;spec+=row(l,raw.map(esc),raw)}
+  let eq='';const hasEq=L.some(([k,m])=>m.eq);
+  if(hasEq)for(const f of KPF){const raw=L.map(([k,m,i])=>m.eq&&m.eq[f]&&i>=0?m.eq[f][i]:'—');if(raw.every(v=>v==='—'))continue;if(od&&raw.every(v=>v===raw[0]))continue;const lb=(FEAT.find(x=>x[0]===f)||[f,f])[1];eq+=row(lb,raw.map(ce),raw)}
+  const dt=new Date(),ds=String(dt.getDate()).padStart(2,'0')+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+dt.getFullYear();
+  const cards=L.map(([k,m,i])=>{const t=T(m,i);return `<div class="kcard"><img src="${esc(m.t||'t/'+m.c+'.jpg')}" alt=""><small>${esc(m.b)}</small><b>${esc(m.n)}</b><i>${esc(trName(m,i)||m.ty||'')}</i><div class="kpr">${t?`${t.op?`<s>${fmt(t.op)}</s>`:''}${fmt(t.p)}`:esc(mln(m.pr))}<em>${vat}</em></div></div>`}).join('');
+  const heads=L.map(([k,m,i])=>`<td><b>${esc(m.n)}</b><small>${esc(i>=0&&m.tr?(m.tr[i].n==='—'?m.tr[i].s:m.tr[i].n):'')}</small></td>`).join('');
+  const mgr=`<div class="kmgr"><img src="me.png" alt=""><div><small>Ваш менеджер</small><b>Евгений Тюнин</b><span>Специалист по работе с корпоративными клиентами<br>ТОО «Кристалл-Авто», Караганда</span></div><div class="kmc"><b>+7 700 799 75 29</b><span>e.tyunin@crystal-auto.kz</span></div></div>`;
+  const foot=`<div class="kft">Евгений Тюнин · Специалист по работе с корпоративными клиентами · +7 700 799 75 29 · e.tyunin@crystal-auto.kz</div>`;
+  const p1=`<section class="kpg"><div class="khd"><img class="klg" src="logo.png" alt="Crystal Auto"></div><div class="kbr"><span><img src="b/haval_w.png" alt="HAVAL"></span><span><img class="ktk" src="b/tank.png" alt="TANK"></span><span><img src="b/gwm_w.png" alt="GWM"></span><span><img src="b/changan_w.png" alt="CHANGAN"></span>${L.some(([k,m])=>m.b==='JAC')?'<span><img class="kjc" src="b/jac_w.png" alt="JAC"></span>':''}${L.some(([k,m])=>m.b==='KIA')?'<span><img src="b/kia_w.png" alt="KIA"></span>':''}</div>
+   <div class="kttl"><small>${n>1?'Сравнительное коммерческое предложение':'Коммерческое предложение'}</small><h1>${esc(tt)}</h1><div class="kto"><span>${cl?'Для: <b>'+esc(cl)+'</b>':''}</span><span>${ds}</span></div></div>
+   <div class="kcards k${n}">${cards}</div>
+   <h2><span>01</span>Характеристики</h2><table class="kt k${n}"><tbody>${spec}</tbody></table>${foot}</section>`;
+  const p2=(eq||co)?`<section class="kpg">${eq?`<h2 class="k0"><span>02</span>Оснащение ${n>1?'комплектаций':'комплектации'}</h2><table class="kt k${n}"><thead><tr><th></th>${heads}</tr></thead><tbody>${eq}</tbody></table><p class="klgd"><span class="y">●</span> есть &nbsp; <span class="n">—</span> нет или не указано в прайсе${hl?' &nbsp; <i class="ksw"></i> отличается':''}</p>`:''}
+   ${co?`<h2${eq?'':' class="k0"'}><span>${eq?'03':'02'}</span>Условия</h2><ul class="kcond"><li>Цены указаны ${vat} и действуют на дату предложения.</li><li>Возможны лизинг, льготный и стандартный кредит — расчёт по запросу.</li><li>Наличие и сроки поставки уточняйте у менеджера.</li></ul>${mgr}`:foot}</section>`:'';
+  let doc=document.getElementById('kpdoc');if(!doc){doc=document.createElement('div');doc.id='kpdoc';document.body.appendChild(doc)}
+  doc.innerHTML=p1+p2;
+  document.getElementById('kpd').hidden=true;
+  const ot=document.title;document.title=(n>1?'КП сравнение':'КП '+L[0][1].n)+(cl?' - '+cl.replace(/[«»"\\/:*?<>|]/g,''):'')+' '+ds;
+  try{ym(116381973,'reachGoal','kp_create')}catch(e){}
+  const imgs=[...doc.querySelectorAll('img')].map(im=>im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r}));
+  Promise.all(imgs).then(()=>{document.body.classList.add('kprint');setTimeout(()=>{window.print();},100)});
+  const done=()=>{document.body.classList.remove('kprint');document.title=ot;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
 }
 function drawPick(){
   const p=document.getElementById('pick');if(!p)return;
@@ -519,6 +615,10 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#shWa')){const m=getM(curKey);const txt=`${m.b} ${m.n} — ${mln(m.pr)}. Прайс, фото и комплектации: ${linkTo(curKey,'whatsapp')}\nЕвгений Тюнин, Кристалл-Авто, +7 700 799 75 29`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
   if(e.target.closest('#shCp')){const u=linkTo(curKey,'link'),box=document.getElementById('cpy');const ok=()=>{box.textContent='Ссылка скопирована: '+u;box.className='cpy show'};const fail=()=>{box.innerHTML='Скопируйте ссылку: <input readonly>';const i=box.querySelector('input');i.value=u;box.className='cpy show';i.focus();i.select()};try{navigator.clipboard.writeText(u).then(ok,fail)}catch(err){fail()}return}
   if(e.target.closest('#shCmp')){const i=CMP.indexOf(curKey);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=4)CMP.shift();CMP.push(curKey)}saveCmp();const on=CMP.includes(curKey),b=document.getElementById('shCmp');b.textContent=on?'✓ В сравнении':'+ К сравнению';b.classList.toggle('on',on);return}
+  if(e.target.closest('[data-kp]')){openKP();return}
+  if(e.target.closest('[data-kpclose]')||e.target.id==='kpd'){document.getElementById('kpd').hidden=true;return}
+  if(e.target.closest('[data-kpgo]')){makeKP();return}
+  const vb=e.target.closest('[data-vat]');if(vb){document.querySelectorAll('#kpd [data-vat]').forEach(x=>x.classList.toggle('on',x===vb));return}
   if(e.target.closest('[data-pick]')){openPick();return}
   const pf=e.target.closest('[data-pf]');if(pf){document.getElementById('pick').dataset.f=pf.dataset.pf;drawPick();return}
   const pk=e.target.closest('[data-pk]');if(pk){const c=pk.dataset.pk,i=CMP.findIndex(k=>k.split('~')[0]===c);if(i>=0){delete TRS[CMP[i]];CMP.splice(i,1)}else if(CMP.length<4)CMP.push(c);saveCmp();saveTrs();drawPick();return}
@@ -530,7 +630,7 @@ document.addEventListener('click',e=>{
   const rm=e.target.closest('[data-rm]');if(rm){delete TRS[rm.dataset.rm];saveTrs();CMP=CMP.filter(x=>x!==rm.dataset.rm);saveCmp();drawCmp();return}
   if(e.target.closest('[data-back]'))home();
 });
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeP();if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.tc){e.preventDefault();togCmp(e.target.dataset.tc);return}if(e.key==='Escape'){const p=document.getElementById('pick');if(p&&!p.hidden)closePick()}if((e.key==='Enter'||e.key===' ')&&e.target.id==='lp'){e.preventDefault();e.target.click()}if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.brand){e.preventDefault();e.target.click()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeP();if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.tc){e.preventDefault();togCmp(e.target.dataset.tc);return}if(e.key==='Escape'){const kd=document.getElementById('kpd');if(kd&&!kd.hidden){kd.hidden=true;return}const p=document.getElementById('pick');if(p&&!p.hidden)closePick()}if((e.key==='Enter'||e.key===' ')&&e.target.id==='lp'){e.preventDefault();e.target.click()}if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.brand){e.preventDefault();e.target.click()}});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 fetch('models.json?v=20261230b',{cache:'no-cache'}).then(r=>r.json()).then(d=>{M=d;M.forEach(m=>byC[m.c]=m);drawHome();show()});
 }

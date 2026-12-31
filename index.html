@@ -548,7 +548,7 @@ function makeKP(){
   doc.innerHTML=p1+p2;
   document.getElementById('kpd').hidden=true;
   const ot=document.title;document.title=(n>1?'КП сравнение':'КП '+L[0][1].n)+(cl?' - '+cl.replace(/[«»"\\/:*?<>|]/g,''):'')+' '+ds;
-  try{const P={};L.forEach(([k,m,i])=>{P[m.b+' '+m.n]=(i>=0&&m.tr?(m.tr[i].n==='—'?m.tr[i].s:m.tr[i].n+' '+m.tr[i].s):'—')});ym(116381973,'reachGoal','kp_create',{'Создано КП':P,'КП: набор моделей':{[L.map(([k,m])=>m.n).join(' + ')]:n}})}catch(e){}
+  try{const P={};L.forEach(([k,m,i])=>{P[(m.n.toUpperCase().startsWith(m.b)?'':m.b+' ')+m.n]=(i>=0&&m.tr?(m.tr[i].n==='—'?m.tr[i].s:m.tr[i].n+' '+m.tr[i].s):'—')});ym(116381973,'reachGoal','kp_create',{'Создано КП':P,'КП: набор моделей':{[L.map(([k,m])=>m.n).join(' + ')]:n}})}catch(e){}
   const imgs=[...doc.querySelectorAll('img')].map(im=>im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r}));
   Promise.all(imgs).then(()=>{document.body.classList.add('kprint');setTimeout(()=>{window.print();},100)});
   const done=()=>{document.body.classList.remove('kprint');document.title=ot;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
